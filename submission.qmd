@@ -5,6 +5,10 @@ date: last-modified
 format:
   html: default
   pdf: default
+bibliography: references.bib
+editor: 
+  markdown: 
+    wrap: sentence
 ---
 
 |  |  |
@@ -32,30 +36,67 @@ library(rmarkdown)
 library(readxl)
 ```
 
-This project sets out to re-analyse the data in the article “Learning Biases Underlie ‘Universals’ in Avian Vocal Sequencing” by James and Sakata (2017). The article explored whether zebra finches learned song sequences through cultural propagation or biological predispositions. They drew some connections to music and speech in humans; suggesting that the sensorimotor processes shared across a variety of vertebrates may underlie “universals” in phonological, prosodic, and musical patterns in humans.
+This project sets out to re-analyse the data in the article “Learning Biases Underlie ‘Universals’ in Avian Vocal Sequencing” by James and Sakata (2017).
+The article explored whether zebra finches learned song sequences through cultural propagation or biological predispositions.
+They drew some connections to music and speech in humans; suggesting that the sensorimotor processes shared across a variety of vertebrates may underlie “universals” in phonological, prosodic, and musical patterns in humans.
 
-Zebra finches bred and raised in the lab were tutored with randomised, unbiased synthesised song stimuli made to sound like zebra finch song but with no sequence consistency. The sequences consisted of five typical zebra finch song elements (“syllables”) selected from males in other lab environments. The experimentally tutored finches’ “motifs”, zebra finch songs consisting of syllables arranged into stereotyped sequences, were analysed and compared to the motifs from zebra finch populations raised in labs and tutored with species-typical song stimuli. Three variables were compared when looking at the beginning, middle and end syllables: duration, frequency and amplitude.
+Zebra finches bred and raised in the lab were tutored with randomised, unbiased synthesised song stimuli made to sound like zebra finch song but with no sequence consistency.
+The sequences consisted of five typical zebra finch song elements (“syllables”) selected from males in other lab environments.
+The experimentally tutored finches’ “motifs”, zebra finch songs consisting of syllables arranged into stereotyped sequences, were analysed and compared to the motifs from zebra finch populations raised in labs and tutored with species-typical song stimuli.
+Three variables were compared when looking at the beginning, middle and end syllables: duration, frequency and amplitude.
 
-They found that, despite being tutored with randomised songs, the zebra finches still preferred placing syllables in particular positions in the motif; preferences that mirrored ones by zebra finches tutored with species-typical song. Table 1, taken from James & Sakata (2017), shows the mean duration, amplitude and mean frequency of the beginning, middle and end syllables in both populations of finches. Both populations show a preference for longer syllables at the beginning and end of the motif than syllables in the middle, with syllables produced at the end being longer ones produced in the beginning. This re-analysis will focus on the duration of the beginning, middle and end syllables in both populations.
+They found that, despite being tutored with randomised songs, the zebra finches still preferred placing syllables in particular positions in the motif; preferences that mirrored ones by zebra finches tutored with species-typical song.
+Table 1, taken from James & Sakata (2017), shows the mean duration, amplitude and mean frequency of the beginning, middle and end syllables in both populations of finches.
+
+## Table 1. Frequentist plotting of zebra finch data from initial paper.
+
+![Table taken from Sakata (2017) showing six jitter graphs: the top row has three graphs showing mean frequency, duration, and mean amplitude for the beginning, middle, and end part of the experimental bird group. The bottom row has the same for the species-typical group. All graphs have their mean marked, as well as differences the original paper mentioned are significant.](images/Sakata_Table.jpeg)
+
+Both populations show a preference for longer syllables at the beginning and end of the motif than syllables in the middle, with syllables produced at the end being longer ones produced in the beginning.
+This re-analysis will focus on the duration of the beginning, middle and end syllables in both populations.
 
 ### Research Questions/Hypotheses
 
+If innate biological predispositions rather than cultural learning drive the acoustic properties of zebrafinch syllables, then we will see similar syllable durations by position between experimentally-tutored and species-typical zebrafinch song.
+
+Based on this, we will assess the following hypothesis:
+
+- H1: Zebra finches tutored with randomised sequences of syllables will show patterns in their motifs, with duration per syllable varying depending on whether it occurs at the beginning, middle or end of the motif.
+
+- H2: Zebra finches tutored on species-typical song will show similar biases for certain syllable durations at the beginning, middle and end of their motifs.
+
 ## Methods
 
-*Briefly report the methods of the study (participants, materials, procedure, statistical analysis...). Note that when discussing the statistical analysis you should clearly state how the analysis results will be used to assess the RQs/RHs (be as specific and precise as you can). Include an Open Research/Data availability statement in the dedicated section below.*
+The data we are using for our reanalysis is not the raw data from the study as we only got access to the processed data.
+The data underwent the following processes; Monte Carlo simulations were run to assess the significance of acoustic alternations in each bird’s motif, then the mean frequency, duration and amplitude was measured for each rendition of each syllable in every bird’s motif.
+In order to assess our hypothesis, we will fit a Bayesian regression model to the syllable durations as a function of syllable position (beginning, middle or end), in interaction with population groups that were either experimentally tutored or tutored with species-typical song. 
+
+The critical quantities we will use to address the Research Hypotheses are: 
+
+- H1: Differences in mean syllable duration by position in the experimental group.
+
+- H2: Similar differences in mean syllable duration by position in the species-typical group.
 
 ### Open Research statement
 
-The Research Compendium of this study (including data and code) is available at \[INSERT LINK HERE\]. The Compendium is structured thus:
+The Research Compendium of this study (including data and code) is available at \[INSERT LINK HERE\].
+The Compendium is structured thus:
 
-The data folder contains the data from James & Sakata (2017) in SupplementaryData and a cache folder which contains the cached output of the brms model we fit below. SupplementaryData has two sheets with the experimental data, one for Experimentally tutored zebra finch and one for the repository zebrafinch. We will read these files and merge them into a single data frame below. The analysis file is submission.qmd. Running the code in this file will reproduce the analysis (note that the Bayesian model is cached, so the Bayesian model will not be fit again when running the code).
+The data folder contains the data from James & Sakata (2017) in data and a cache folder which contains the cached output of the brms model we fit below.
+ZebraFinch.xlsx has two sheets with the experimental data, one for experimentally tutored zebra finches and one for zebra finches taken from another study for comparative purposes.
+We will read these files and merge them into a single data frame below.
+The analysis file is submission.qmd.
+Running the code in this file will reproduce the analysis (note that the Bayesian model is cached, so the Bayesian model will not be fit again when running the code).
 
 ## Data
 
 ### Read and process the data
 
+The original data is split into two different sheets, showing the median values of each syllable within a bird’s identified motif.
+We create a new column specifying bird group (called ‘Group’) for tutored experimentally birds vs species typical.
+
 ```{r}
-#| label: read data 
+#| label: read-data 
 
 zebra_finch_experimentally_tutored <- read_excel("data/ZebraFinch.xlsx", sheet = 1)|>
   mutate(Group = "experimental")|>
@@ -71,6 +112,20 @@ zebra_finch_species_typical <- read_excel("data/ZebraFinch.xlsx", sheet = 2)|>
 zebra_finch <- bind_rows(zebra_finch_experimentally_tutored, zebra_finch_species_typical)|>
   mutate(Position = factor(Position, levels = c("beginning", "middle", "end")))
 ```
+
+A Dur column is added where logDur is exponentiated, solely so we can see the unadjusted values, though our analysis will use the logDur values.
+We have also changed the order levels of syllable position from the default alphabetical sorting to follow the logical order.
+Then, we check to make sure this has been implemented.
+
+```{r}
+
+#| label: position
+
+levels(zebra_finch$Position)
+
+```
+
+@tbl-data shows a preview of the data.
 
 ```{r}
 
@@ -90,7 +145,7 @@ We find the total number of birds and the number of syllables in each group.
 
 ```{r}
 
-#| label: number of birds per group
+#| label: bird-groups
 
 zebra_finch |>
   distinct(BirdID, Group) |>
@@ -101,7 +156,7 @@ By finding the number of instances for each Position Number in each Group, we fi
 
 ```{r}
 
-#|label: number of each position number per group
+#|label: group-numbers
 
 zebra_finch |>
   count(Group, PositionNumber)
@@ -111,7 +166,7 @@ Next, we find the number of instances each syllable position occurs (beginning, 
 
 ```{r}
 
-#| label: instances of each syllable position
+#| label: syllable-instances
 
 zebra_finch |>
   count(Group, Position) |>
@@ -127,7 +182,7 @@ We obtain summary data (mean, sd, min, max) for the duration of syllables in eac
 
 ```{r}
 
-#| label: summary measures for species-typical tutored birds
+#| label: summary-measures-species-typical
 
 DurSummaryExperimentally <- zebra_finch_species_typical |>
   group_by(Position) |>
@@ -142,7 +197,7 @@ print(DurSummaryExperimentally)
 
 ```{r}
 
-#| label: summary measures for randomly tutored birds
+#| label: summary-measures-experimental
 
 DurSummaryRandomly <- zebra_finch_experimentally_tutored |>
   group_by(Position) |>
@@ -154,8 +209,11 @@ DurSummaryRandomly <- zebra_finch_experimentally_tutored |>
 print(DurSummaryRandomly)
 
 ```
+@zebra-plot is a jitter plot with violins, comparing each bird group’s syllable log duration across syllable position. Each grey dot represents an individual syllable within a bird’s motif.
 
 ```{r}
+
+#| label: zebra-plot
 
 zebra_finch |>
   group_by(Position) |>
@@ -164,33 +222,41 @@ zebra_finch |>
   facet_grid(cols = vars(Group)) +
   scale_y_continuous(limit = c(1.0, 2.75))+
   geom_violin(alpha = 0.6, width = 0.2) +
-labs(x = "Syllable Position", y = "Syllable Duration (log ms)", title = "Syllable Duration in Each Syllable Position in Experimentally Tutored Group vs Species Typical Group") +
+labs(x = "Syllable Position", y = "Syllable Duration (log ms)", title = "Syllable Duration in Each Syllable Position in Experimentally Tutored Group vs Species Typical Group", caption = "Figure 2. Violin and Jitter plot illustrating the distribution of syllable log duration across syllable position (beginning, middle, end) in experimentally tutored birds (left) vs species typical birds (right).") +
   theme(legend.position = "none")
 
 ```
 
 ## Regression modelling
 
+We will fit a Bayesian regression model with brms (Bürkner 2017) in R (R Core Team 2026). The outcome is the logDur, modelled with a Gaussian family. We have chosen this model because the original data we are reanalyzing started with the logged duration values, 
+
+As predictors, we include syllable position (beginning vs. middle vs. end) and Group (experimentally tutored vs. species typical), and an interaction between the two. Both predictors are categorical and coded using the default treatment contrasts with the reference level set to the beginning position and experimentally tutored group respectively. We fit the model with 4 chains and 2000 iterations per chain, of which half for warm-up. Here is the model mathematical formula:
+
+
 $$
 \begin{equation}
 \begin{aligned}
 \text{logDur} & \sim Gaussian(\mu_i, \sigma)\\
 \mu_i & =  \beta_0\\
-&+ \beta_1 \cdot group_{T[i]}\\
-&+ \beta_2 \cdot pos_{M[i]}\\
-&+ \beta_3 \cdot pos_{E[i]}\\
-&+ \beta_4 \cdot group_{T[i]} \cdot pos_{M[i]}\\
-&+ \beta_5 \cdot group_{T[i]} \cdot pos_{E[i]}\\
+&+ \beta_1 \cdot group_{Typ}\\
+&+ \beta_2 \cdot pos_{Mid}\\
+&+ \beta_3 \cdot pos_{End}\\
+&+ \beta_4 \cdot group_{Typ} \cdot pos_{Mid}\\
+&+ \beta_5 \cdot group_{Typ} \cdot pos_{End}\\
 \end{aligned}
 \end{equation}
 $$
+- $group_{Typ}$ is 0 for the experimental group, 1 for the species typical group.
+- $pos_{Mid}$ is 0 for beginning and ending, 1 for middle.
+- $pos_{End}$ is 0 for beginning and middle, 1 for ending.
 
 ```{r}
 
 #| label: brms
 
 zebra_finch_bm <- brm(
-  logDur ~ Group * Position,
+  logDur ~ (Group * Position),
   family = gaussian(),
   data = zebra_finch,
   seed = 2309,
@@ -202,28 +268,35 @@ summary(zebra_finch_bm)
 
 ```
 
+Looking at our summary, we find that all our basic diagnostics are passed: the model converged, R̂ values are equal to 1, and both the Bulk ESS and Tail ESS values are high enough that we can trust the model is well filled out.
+ 
+We continue to perform a couple more diagnostics to ensure that our analysis results will be robust enough. First, we perform a pp_check to see whether the posterior predictive distributions adequately adhere to the empirical distributions.
+
 ```{r}
 
-#| label: using ppcheck to double-check model fit
+#| label: pp_check
 
 pp_check(zebra_finch_bm, ndraws=50)
 
 ```
 
+Satisfied that the graph is (relatively) similar, we go on to look at the MCMC trace plot, to ensure that the parameter space of each of our parameters has been adequately checked.
+
 ```{r}
 
-#| label: mcmc_trace diagnostics
+#| label: mcmc_trace
 
 mcmc_trace(zebra_finch_bm, regex_pars = "^b_|sigma")
 
 ```
 
+These all look decent, especially considering the number of parameter spaces we've needed to explore, so now it's time to go on to checking out the posterior draws our model has samples.
+
 ```{r}
 
-#| label: plotting draws
+#| label: extracting-posterior-draws
 
 zebra_finch_bm_draws <- as_draws_df(zebra_finch_bm)
-
 
 zebra_finch_bm_draws <- zebra_finch_bm_draws |>
   mutate(
