@@ -19,11 +19,9 @@ editor:
 ## Background
 
 ```{r}
-
 #| label: setup
 #| message: false
 #| warning: false
-
 
 library(tidyverse) 
 theme_set(theme_light()) 
@@ -48,8 +46,6 @@ Three variables were compared when looking at the beginning, middle and end syll
 They found that, despite being tutored with randomised songs, the zebra finches still preferred placing syllables in particular positions in the motif; preferences that mirrored ones by zebra finches tutored with species-typical song.
 Table 1, taken from James & Sakata (2017), shows the mean duration, amplitude and mean frequency of the beginning, middle and end syllables in both populations of finches.
 
-## Table 1. Frequentist plotting of zebra finch data from initial paper.
-
 ![Table taken from Sakata (2017) showing six jitter graphs: the top row has three graphs showing mean frequency, duration, and mean amplitude for the beginning, middle, and end part of the experimental bird group. The bottom row has the same for the species-typical group. All graphs have their mean marked, as well as differences the original paper mentioned are significant.](images/Sakata_Table.jpeg)
 
 Both populations show a preference for longer syllables at the beginning and end of the motif than syllables in the middle, with syllables produced at the end being longer ones produced in the beginning.
@@ -68,10 +64,12 @@ Based on this, we will assess the following hypothesis:
 ## Methods
 
 The data we are using for our reanalysis is not the raw data from the study as we only got access to the processed data.
-The data underwent the following processes; Monte Carlo simulations were run to assess the significance of acoustic alternations in each bird’s motif, then the mean frequency, duration and amplitude was measured for each rendition of each syllable in every bird’s motif.
-In order to assess our hypothesis, we will fit a Bayesian regression model to the syllable durations as a function of syllable position (beginning, middle or end), in interaction with population groups that were either experimentally tutored or tutored with species-typical song. 
 
-The critical quantities we will use to address the Research Hypotheses are: 
+The data underwent the following processes; Monte Carlo simulations were run to assess the significance of acoustic alternations in each bird’s motif, then the mean frequency, duration and amplitude was measured for each rendition of each syllable in every bird’s motif.
+
+In order to assess our hypothesis, we will fit a Bayesian regression model to the syllable durations as a function of syllable position (beginning, middle or end), in interaction with population groups that were either experimentally tutored or tutored with species-typical song.
+
+The critical quantities we will use to address the Research Hypotheses are:
 
 - H1: Differences in mean syllable duration by position in the experimental group.
 
@@ -96,7 +94,7 @@ The original data is split into two different sheets, showing the median values 
 We create a new column specifying bird group (called ‘Group’) for tutored experimentally birds vs species typical.
 
 ```{r}
-#| label: read-data 
+#| label: read-data
 
 zebra_finch_experimentally_tutored <- read_excel("data/ZebraFinch.xlsx", sheet = 1)|>
   mutate(Group = "experimental")|>
@@ -118,7 +116,6 @@ We have also changed the order levels of syllable position from the default alph
 Then, we check to make sure this has been implemented.
 
 ```{r}
-
 #| label: position
 
 levels(zebra_finch$Position)
@@ -128,9 +125,8 @@ levels(zebra_finch$Position)
 @tbl-data shows a preview of the data.
 
 ```{r}
-
 #| label: tbl-data
-#| tbl-cap: "Preview of the data"
+#| tbl-cap: Preview of the data
 
 zebra_finch |>
   select(BirdID, Position, PositionNumber, SyllableID, logDur) |>
@@ -144,7 +140,6 @@ zebra_finch |>
 We find the total number of birds and the number of syllables in each group.
 
 ```{r}
-
 #| label: bird-groups
 
 zebra_finch |>
@@ -155,8 +150,7 @@ zebra_finch |>
 By finding the number of instances for each Position Number in each Group, we find the possible Position Numbers (Experimentally Tutored: 1-8, Species Typical: 1-10).
 
 ```{r}
-
-#|label: group-numbers
+#| label: group-numbers
 
 zebra_finch |>
   count(Group, PositionNumber)
@@ -181,7 +175,6 @@ zebra_finch |>
 We obtain summary data (mean, sd, min, max) for the duration of syllables in each zebra finch group, data is rounded to 2dp.
 
 ```{r}
-
 #| label: summary-measures-species-typical
 
 DurSummaryExperimentally <- zebra_finch_species_typical |>
@@ -196,7 +189,6 @@ print(DurSummaryExperimentally)
 ```
 
 ```{r}
-
 #| label: summary-measures-experimental
 
 DurSummaryRandomly <- zebra_finch_experimentally_tutored |>
@@ -209,11 +201,14 @@ DurSummaryRandomly <- zebra_finch_experimentally_tutored |>
 print(DurSummaryRandomly)
 
 ```
-@zebra-plot is a jitter plot with violins, comparing each bird group’s syllable log duration across syllable position. Each grey dot represents an individual syllable within a bird’s motif.
+
+@fig-zebra-plot is a jitter plot with violins, comparing each bird group’s syllable log duration across syllable position.
+
+Each grey dot represents an individual syllable within a bird’s motif.
 
 ```{r}
-
-#| label: zebra-plot
+#| label: fig-zebra-plot
+#| fig-cap: Violin and Jitter plot illustrating the distribution of syllable log duration across syllable position (beginning, middle, end) in experimentally tutored birds (left) vs species typical birds (right).
 
 zebra_finch |>
   group_by(Position) |>
@@ -222,20 +217,23 @@ zebra_finch |>
   facet_grid(cols = vars(Group)) +
   scale_y_continuous(limit = c(1.0, 2.75))+
   geom_violin(alpha = 0.6, width = 0.2) +
-labs(x = "Syllable Position", y = "Syllable Duration (log ms)", title = "Syllable Duration in Each Syllable Position in Experimentally Tutored Group vs Species Typical Group", caption = "Figure 2. Violin and Jitter plot illustrating the distribution of syllable log duration across syllable position (beginning, middle, end) in experimentally tutored birds (left) vs species typical birds (right).") +
+labs(x = "Syllable Position", y = "Syllable Duration (log ms)", title = "Syllable Duration in Each Syllable Position in Experimentally Tutored Group vs Species Typical Group") +
   theme(legend.position = "none")
 
 ```
 
 ## Regression modelling
 
-We will fit a Bayesian regression model with brms (Bürkner 2017) in R (R Core Team 2026). The outcome is the logDur, modelled with a Gaussian family. We have chosen this model because the original data we are reanalyzing started with the logged duration values, 
+We will fit a Bayesian regression model with brms [@bürkner2017] in R [@rcoreteam2026].
+The outcome is the logDur, modelled with a Gaussian family.
+We have chosen this model because the original data we are reanalyzing started with the logged duration values,
 
-As predictors, we include syllable position (beginning vs. middle vs. end) and Group (experimentally tutored vs. species typical), and an interaction between the two. Both predictors are categorical and coded using the default treatment contrasts with the reference level set to the beginning position and experimentally tutored group respectively. We fit the model with 4 chains and 2000 iterations per chain, of which half for warm-up. Here is the model mathematical formula:
-
+As predictors, we include syllable position (beginning vs. middle vs. end) and Group (experimentally tutored vs. species typical), and an interaction between the two.
+Both predictors are categorical and coded using the default treatment contrasts with the reference level set to the beginning position and experimentally tutored group respectively.
+We fit the model with 4 chains and 2000 iterations per chain, of which half for warm-up.
+Here is the model mathematical formula:
 
 $$
-\begin{equation}
 \begin{aligned}
 \text{logDur} & \sim Gaussian(\mu_i, \sigma)\\
 \mu_i & =  \beta_0\\
@@ -245,14 +243,12 @@ $$
 &+ \beta_4 \cdot group_{Typ} \cdot pos_{Mid}\\
 &+ \beta_5 \cdot group_{Typ} \cdot pos_{End}\\
 \end{aligned}
-\end{equation}
-$$
+$$ 
 - $group_{Typ}$ is 0 for the experimental group, 1 for the species typical group.
 - $pos_{Mid}$ is 0 for beginning and ending, 1 for middle.
 - $pos_{End}$ is 0 for beginning and middle, 1 for ending.
 
 ```{r}
-
 #| label: brms
 
 zebra_finch_bm <- brm(
@@ -269,11 +265,11 @@ summary(zebra_finch_bm)
 ```
 
 Looking at our summary, we find that all our basic diagnostics are passed: the model converged, R̂ values are equal to 1, and both the Bulk ESS and Tail ESS values are high enough that we can trust the model is well filled out.
- 
-We continue to perform a couple more diagnostics to ensure that our analysis results will be robust enough. First, we perform a pp_check to see whether the posterior predictive distributions adequately adhere to the empirical distributions.
+
+We continue to perform a couple more diagnostics to ensure that our analysis results will be robust enough.
+First, we perform a pp_check to see whether the posterior predictive distributions adequately adhere to the empirical distributions.
 
 ```{r}
-
 #| label: pp_check
 
 pp_check(zebra_finch_bm, ndraws=50)
@@ -283,7 +279,6 @@ pp_check(zebra_finch_bm, ndraws=50)
 Satisfied that the graph is (relatively) similar, we go on to look at the MCMC trace plot, to ensure that the parameter space of each of our parameters has been adequately checked.
 
 ```{r}
-
 #| label: mcmc_trace
 
 mcmc_trace(zebra_finch_bm, regex_pars = "^b_|sigma")
@@ -293,7 +288,6 @@ mcmc_trace(zebra_finch_bm, regex_pars = "^b_|sigma")
 These all look decent, especially considering the number of parameter spaces we've needed to explore, so now it's time to go on to checking out the posterior draws our model has samples.
 
 ```{r}
-
 #| label: extracting-posterior-draws
 
 zebra_finch_bm_draws <- as_draws_df(zebra_finch_bm)
@@ -342,3 +336,6 @@ zebra_finch_bm_epred |>
 ## Discussion
 
 *Write a brief discussion of the your model results in light of the research question.*
+
+## References
+
