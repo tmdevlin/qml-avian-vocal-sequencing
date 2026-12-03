@@ -34,7 +34,7 @@ library(rmarkdown)
 library(readxl)
 ```
 
-This project sets out to re-analyse the data in the article “Learning Biases Underlie ‘Universals’ in Avian Vocal Sequencing” by James and Sakata (2017).
+This project sets out to re-analyse the data in [@james-sakata2017].
 The article explored whether zebra finches learned song sequences through cultural propagation or biological predispositions.
 They drew some connections to music and speech in humans; suggesting that the sensorimotor processes shared across a variety of vertebrates may underlie “universals” in phonological, prosodic, and musical patterns in humans.
 
@@ -44,7 +44,7 @@ The experimentally tutored finches’ “motifs”, zebra finch songs consisting
 Three variables were compared when looking at the beginning, middle and end syllables: duration, frequency and amplitude.
 
 They found that, despite being tutored with randomised songs, the zebra finches still preferred placing syllables in particular positions in the motif; preferences that mirrored ones by zebra finches tutored with species-typical song.
-Table 1, taken from James & Sakata (2017), shows the mean duration, amplitude and mean frequency of the beginning, middle and end syllables in both populations of finches.
+Figure 1, taken from James & Sakata (2017), shows the mean duration, amplitude and mean frequency of the beginning, middle and end syllables in both populations of finches.
 
 ![Table taken from Sakata (2017) showing six jitter graphs: the top row has three graphs showing mean frequency, duration, and mean amplitude for the beginning, middle, and end part of the experimental bird group. The bottom row has the same for the species-typical group. All graphs have their mean marked, as well as differences the original paper mentioned are significant.](images/Sakata_Table.jpeg)
 
@@ -53,7 +53,7 @@ This re-analysis will focus on the duration of the beginning, middle and end syl
 
 ### Research Questions/Hypotheses
 
-If innate biological predispositions rather than cultural learning drive the acoustic properties of zebrafinch syllables, then we will see similar syllable durations by position between experimentally-tutored and species-typical zebrafinch song.
+If innate biological predispositions rather than cultural learning drive the acoustic properties of zebra finch syllables, then we will see similar syllable durations by position between experimentally-tutored and species-typical zebra finch song.
 
 Based on this, we will assess the following hypothesis:
 
@@ -65,7 +65,7 @@ Based on this, we will assess the following hypothesis:
 
 The data we are using for our reanalysis is not the raw data from the study as we only got access to the processed data.
 
-The data underwent the following processes; Monte Carlo simulations were run to assess the significance of acoustic alternations in each bird’s motif, then the mean frequency, duration and amplitude was measured for each rendition of each syllable in every bird’s motif.
+The data underwent the following processes; Monte Carlo simulations were run to assess the significance of acoustic alternations in each bird’s motif, then the mean frequency, duration and amplitude was measured for each rendition of each syllable in every bird’s motif. The duration was then logged by the original researchers, and so we'll use that data and take into account when choosing the model.
 
 In order to assess our hypothesis, we will fit a Bayesian regression model to the syllable durations as a function of syllable position (beginning, middle or end), in interaction with population groups that were either experimentally tutored or tutored with species-typical song.
 
@@ -80,11 +80,12 @@ The critical quantities we will use to address the Research Hypotheses are:
 The Research Compendium of this study (including data and code) is available at \[INSERT LINK HERE\].
 The Compendium is structured thus:
 
-The data folder contains the data from James & Sakata (2017) in data and a cache folder which contains the cached output of the brms model we fit below.
-ZebraFinch.xlsx has two sheets with the experimental data, one for experimentally tutored zebra finches and one for zebra finches taken from another study for comparative purposes.
-We will read these files and merge them into a single data frame below.
-The analysis file is submission.qmd.
-Running the code in this file will reproduce the analysis (note that the Bayesian model is cached, so the Bayesian model will not be fit again when running the code).
+- The `data` folder contains the data from James & Sakata (2017) in data and a cache folder which contains the cached output of the brms model we fit below. We will read these files and merge them into a single data frame below.
+
+- `zebra finch.xlsx` has two sheets with the experimental data, one for experimentally tutored zebra finches and one for zebra finches taken from another study for comparative purposes.
+
+- The analysis file is `submission.qmd`.
+  Running the code in this file will reproduce the analysis (note that the Bayesian model is cached, so the Bayesian model will not be fit again when running the code).
 
 ## Data
 
@@ -96,19 +97,22 @@ We create a new column specifying bird group (called ‘Group’) for tutored ex
 ```{r}
 #| label: read-data
 
-zebra_finch_experimentally_tutored <- read_excel("data/ZebraFinch.xlsx", sheet = 1)|>
-  mutate(Group = "experimental")|>
-  mutate(Position = factor(Position, levels = c("beginning", "middle", "end")))|>
-  mutate(Dur = exp(logDur))
-zebra_finch_species_typical <- read_excel("data/ZebraFinch.xlsx", sheet = 2)|>
-  mutate(Group = "typical")|>
-  mutate(BirdID = as.character(BirdID))|>
-  mutate(Position = tolower(Position))|>
-  mutate(Position = factor(Position, levels = c("beginning", "middle", "end")))|>
-  mutate(Dur = exp(logDur))
+zebra_finch_experimentally_tutored <- read_excel("data/zebra-finch.xlsx", sheet = 1)|>
+  mutate(Group = "experimental",
+         Position = factor(Position, levels = c("beginning", "middle", "end")),
+         Dur = exp(logDur))
+
+zebra_finch_species_typical <- read_excel("data/zebra-finch.xlsx", sheet = 2)|>
+  mutate(Group = "typical",
+         BirdID = as.character(BirdID),
+         Position = factor(tolower(Position),
+                           levels = c("beginning", "middle", "end")),
+         Dur = exp(logDur))
 
 zebra_finch <- bind_rows(zebra_finch_experimentally_tutored, zebra_finch_species_typical)|>
-  mutate(Position = factor(Position, levels = c("beginning", "middle", "end")))
+  mutate(Position = factor(Position,
+                           levels = c("beginning", "middle", "end")))
+
 ```
 
 A Dur column is added where logDur is exponentiated, solely so we can see the unadjusted values, though our analysis will use the logDur values.
@@ -212,12 +216,12 @@ Each grey dot represents an individual syllable within a bird’s motif.
 
 zebra_finch |>
   group_by(Position) |>
-  ggplot(aes(Position, logDur, fill = Group)) +
+  ggplot(aes(Position, Dur, fill = Group)) +
   geom_jitter(alpha = 0.08, width = 0.3) +
   facet_grid(cols = vars(Group)) +
-  scale_y_continuous(limit = c(1.0, 2.75))+
+  scale_y_continuous(limit = c(2.0, 15.0))+
   geom_violin(alpha = 0.6, width = 0.2) +
-labs(x = "Syllable Position", y = "Syllable Duration (log ms)", title = "Syllable Duration in Each Syllable Position in Experimentally Tutored Group vs Species Typical Group") +
+labs(x = "Syllable Position", y = "Syllable Duration (ms)", title = "Syllable Duration in Each Syllable Position in Experimentally Tutored Group vs Species Typical Group") +
   theme(legend.position = "none")
 
 ```
@@ -243,7 +247,7 @@ $$
 &+ \beta_4 \cdot group_{Typ} \cdot pos_{Mid}\\
 &+ \beta_5 \cdot group_{Typ} \cdot pos_{End}\\
 \end{aligned}
-$$ 
+$$
 - $group_{Typ}$ is 0 for the experimental group, 1 for the species typical group.
 - $pos_{Mid}$ is 0 for beginning and ending, 1 for middle.
 - $pos_{End}$ is 0 for beginning and middle, 1 for ending.
@@ -253,7 +257,7 @@ $$
 
 zebra_finch_bm <- brm(
   logDur ~ (Group * Position),
-  family = gaussian(),
+  family = gaussian,
   data = zebra_finch,
   seed = 2309,
   cores = 4,
@@ -265,14 +269,13 @@ summary(zebra_finch_bm)
 ```
 
 Looking at our summary, we find that all our basic diagnostics are passed: the model converged, R̂ values are equal to 1, and both the Bulk ESS and Tail ESS values are high enough that we can trust the model is well filled out.
-
 We continue to perform a couple more diagnostics to ensure that our analysis results will be robust enough.
 First, we perform a pp_check to see whether the posterior predictive distributions adequately adhere to the empirical distributions.
 
 ```{r}
 #| label: pp_check
 
-pp_check(zebra_finch_bm, ndraws=50)
+pp_check(zebra_finch_bm, ndraws=15)
 
 ```
 
@@ -285,12 +288,58 @@ mcmc_trace(zebra_finch_bm, regex_pars = "^b_|sigma")
 
 ```
 
-These all look decent, especially considering the number of parameter spaces we've needed to explore, so now it's time to go on to checking out the posterior draws our model has samples.
+These all look decent, especially considering the number of parameter spaces we've needed to explore, so now it's time to go on to checking out the posterior draws our model has sampled.
 
 ```{r}
 #| label: extracting-posterior-draws
+#| message: false
+#| warning: false
 
 zebra_finch_bm_draws <- as_draws_df(zebra_finch_bm)
+
+zebra_finch_bm_draws_long <- zebra_finch_bm_draws |>
+  select(b_Intercept:`b_Grouptypical:Positionend`) |> 
+  pivot_longer(everything(), names_to = "coef")
+
+```
+
+In @fig-post-draws-coefficient we'll plot the following coefficients from the model:
+- `b_Intercept`: mean log duration for the beginning syllable of the experimental zebra finch group.
+- `b_Grouptypical`: difference between mean log durations for the beginning syllable of the experimental the species-typical group.
+- `b_Positionmiddle`: difference between the mean log duration for the beginning syllable and the middle syllables.
+- `b_Positionend`: difference between the mean log duration for the beginning syllable and the end syllable.
+- `b_Grouptypical:Positionmiddle`: adjustment that shows the interaction of the main effect  for the species-typical group and the middle position.
+- `b_Grouptypical:Positionend`: adjustment that shows the interaction of the main effect  for the species-typical group and the end position.
+
+```{r}
+#| label: fig-post-draws-coefficient
+#| fig-cap: "Plot of the density of posterior draws of model coefficients."
+
+zebra_finch_bm_draws_long |> 
+  mutate(coef = factor(coef, levels = c("b_Intercept", "b_Grouptypical", "b_Positionmiddle", "b_Positionend", "b_Grouptypical:Positionmiddle", "b_Grouptypical:Positionend"))) |> 
+  ggplot(aes(value, coef)) +
+  stat_halfeye()
+
+```
+
+Now, we'll get summary measures for the posterior draws in @tbl-post-draws-summary-measures, including the mean, SD, 95% CrI and 80% CrI.
+
+```{r}
+#| label: tbl-post-draws-summary-measures
+#| tbl-cap: "Summary measures of the posterior draws of regression coefficients from our regression model."
+
+fixef(zebra_finch_bm, probs = c(0.025, 0.975, 0.1, 0.9)) |>
+  round(2) |> 
+  knitr::kable(
+    col.names = c("mean", "SD", "l-95%", "u-95%", "l-80%", "u-80%")
+  )
+
+```
+
+Now that we've got our coefficients, we can calculate the expected values of logDur. This is putting our earlier formula into practice.
+
+```{r}
+#| label: fig-posterior-draws
 
 zebra_finch_bm_draws <- zebra_finch_bm_draws |>
   mutate(
@@ -298,44 +347,171 @@ zebra_finch_bm_draws <- zebra_finch_bm_draws |>
     typical_beginning = b_Intercept + b_Grouptypical,
     experimental_middle = b_Intercept + b_Positionmiddle,
     experimental_end = b_Intercept + b_Positionend,
-    typical_middle = b_Intercept + b_Positionmiddle + `b_Grouptypical:Positionmiddle`,
-    typical_end = b_Intercept + b_Positionend + `b_Grouptypical:Positionend`
+    typical_middle = b_Intercept + b_Positionmiddle + b_Grouptypical + `b_Grouptypical:Positionmiddle`,
+    typical_end = b_Intercept + b_Positionend + b_Grouptypical + `b_Grouptypical:Positionend`
 )
+```
+
+Before we plot them, we need to pivot the table to its longer form. We also want to make sure that the new table reflects both categorical predictors, breaking the zebra finch group and the syllable position into separate columns.
+
+```{r}
+#| label: pivot-table
+#| warning: false
 
 zebra_finch_bm_epred <- zebra_finch_bm_draws |> 
   select(experimental_beginning:typical_end) |> 
-  pivot_longer(experimental_beginning:typical_end, names_to = "cond", values_to = "epred") |> 
+  pivot_longer(everything(), names_to = "cond", values_to = "epred") |> 
   separate(cond, c("group", "position"))
 
 zebra_finch_bm_epred <- zebra_finch_bm_epred |> 
   mutate(
   position = factor(position, levels = c("beginning", "middle", "end"))
 )
+```
+
+Finally, we can plot the expected values in @fig-expected-values.
+
+```{r}
+#| label: fig-expected-values
+
 
 zebra_finch_bm_epred |>
   ggplot(aes(x = epred, position)) +
   stat_halfeye(.width = c(0.5, 0.8, 0.95,1), aes(fill = after_stat(level)), interval_size_range = c(0,0)) +
   scale_fill_brewer(na.translate = FALSE, palette = "green") + 
-  facet_grid(cols = vars(group), scales = "free_x") +
+  facet_grid(cols = vars(group)) +
   labs(x = "Duration (log; ms)")
 
 ```
+At first glance, we can notice that the logDur does seem to shift syllable to syllable, and there are similarities between the two groups we're looking at. Rather than just eyeballing it, however, let's turn to H1 and calculate how different each position is from the other two, which will give us three comparisons in total.
+
+Because we have multiple comparisons, we'll calculate the differences for each and combine them all into a single tibble.
 
 ```{r}
+#| label: tbl-pos-diff-experimental
+
+beg_mid_exp_summary <- zebra_finch_bm_draws |>
+  mutate(
+    beg_mid_exp = experimental_middle - experimental_beginning
+    ) |>
+summarise(
+    mean_diff = mean(beg_mid_exp), sd_diff = sd(beg_mid_exp),
+    lo_diff = quantile2(beg_mid_exp, probs = 0.025),
+    hi_diff = quantile2(beg_mid_exp, probs = 0.975)
+  ) |>  round(2)
+
+beg_end_exp_summary <- zebra_finch_bm_draws |>
+  mutate(
+    beg_end_exp = experimental_end - experimental_beginning
+    ) |>
+summarise(
+    mean_diff = mean(beg_end_exp), sd_diff = sd(beg_end_exp),
+    lo_diff = quantile2(beg_end_exp, probs = 0.025),
+    hi_diff = quantile2(beg_end_exp, probs = 0.975)
+  ) |>  round(2)
+
+mid_end_exp_summary <- zebra_finch_bm_draws |>
+  mutate(
+    mid_end_exp = experimental_end - experimental_middle
+    ) |>
+summarise(
+    mean_diff = mean(mid_end_exp), sd_diff = sd(mid_end_exp),
+    lo_diff = quantile2(mid_end_exp, probs = 0.025),
+    hi_diff = quantile2(mid_end_exp, probs = 0.975)
+  ) |>  round(2)
+  
+exp_diff_summary <- bind_rows(beg_mid_exp_summary,beg_end_exp_summary,mid_end_exp_summary)
+
+row_names <- data.frame(row.names = c("beg_mid_exp", "beg_end_exp", "mid_end_exp"))
+
+exp_diff_summary <- cbind(difference = rownames(row_names), exp_diff_summary)
+
+exp_diff_summary
 
 ```
 
+[FILL IN SOME LEVEL OF ANALYSIS HERE]
+
+Now, let's take a look at the species-typical group in @tbl-pos-diff-typical, and recreate the same type of table for comparison.
+
 ```{r}
+#| label: tbl-pos-diff-typical
+
+beg_mid_typ_summary <- zebra_finch_bm_draws |>
+  mutate(
+    beg_mid_typ = typical_middle - typical_beginning
+    ) |>
+summarise(
+    mean_diff = mean(beg_mid_typ), sd_diff = sd(beg_mid_typ),
+    lo_diff = quantile2(beg_mid_typ, probs = 0.025),
+    hi_diff = quantile2(beg_mid_typ, probs = 0.975)
+  ) |>  round(2)
+
+beg_end_typ_summary <- zebra_finch_bm_draws |>
+  mutate(
+    beg_end_typ = typical_end - typical_beginning
+    ) |>
+summarise(
+    mean_diff = mean(beg_end_typ), sd_diff = sd(beg_end_typ),
+    lo_diff = quantile2(beg_end_typ, probs = 0.025),
+    hi_diff = quantile2(beg_end_typ, probs = 0.975)
+  ) |>  round(2)
+
+mid_end_typ_summary <- zebra_finch_bm_draws |>
+  mutate(
+    mid_end_typ = typical_end - typical_middle
+    ) |>
+summarise(
+    mean_diff = mean(mid_end_typ), sd_diff = sd(mid_end_typ),
+    lo_diff = quantile2(mid_end_typ, probs = 0.025),
+    hi_diff = quantile2(mid_end_typ, probs = 0.975)
+  ) |>  round(2)
+  
+typ_diff_summary <- bind_rows(beg_mid_typ_summary,beg_end_typ_summary,mid_end_typ_summary)
+
+typ_diff_summary <- cbind(difference = rownames(row_names), typ_diff_summary)
+
+typ_diff_summary
 
 ```
 
+[MORE ANALYSIS HERE]
+
+It's worth noting that [@james-sakata2017] didn't try to make a direct comparison of the two bird groups, but in the interest of whether you could, we'll now look at our two interaction coefficients, $\beta_4$ and $\beta_5$ to see whether the two groups do have any similar biases in @tbl-interaction-coefficients.
+
 ```{r}
+#| label: tbl-interaction-coefficients.
+
+middle_typical_interaction <- zebra_finch_bm_draws |> 
+  summarise(
+    mean = mean(`b_Grouptypical:Positionmiddle`) |> round(2),
+    sd = sd(`b_Grouptypical:Positionmiddle`) |> round(2),
+    `95%` = paste0("[", paste(quantile2(`b_Grouptypical:Positionmiddle`, c(0.025, 0.975)) |> round(2), collapse = ", "), "]"),
+    `80%` = paste0("[", paste(quantile2(`b_Grouptypical:Positionmiddle`, c(0.1, 0.9)) |> round(2), collapse = ", "), "]")
+  )
+
+end_typical_interaction <- zebra_finch_bm_draws |> 
+  summarise(
+    mean = mean(`b_Grouptypical:Positionend`) |> round(2),
+    sd = sd(`b_Grouptypical:Positionend`) |> round(2),
+    `95%` = paste0("[", paste(quantile2(`b_Grouptypical:Positionend`, c(0.025, 0.975)) |> round(2), collapse = ", "), "]"),
+    `80%` = paste0("[", paste(quantile2(`b_Grouptypical:Positionend`, c(0.1, 0.9)) |> round(2), collapse = ", "), "]")
+  )
+
+interactions_summary <- bind_rows(middle_typical_interaction, end_typical_interaction)
+
+row_names_2 <- data.frame(row.names = c("middle_typical_interaction", "end_typical_interaction"))
+
+interactions_summary <- cbind(difference = rownames(row_names_2), interactions_summary)
+
+interactions_summary
 
 ```
+
+[OK admittedly this part is a bit hazy to me, perhaps because I have been staring at RStudio too long, but these interaction measures should show us whether there is an interaction between group vs. typical and both beginning vs. middle and beginning vs. end (can't figure out simple way to get at middle vs. end rn, I assume you can't just subtract the two from each other).]
 
 ## Discussion
 
 *Write a brief discussion of the your model results in light of the research question.*
 
 ## References
-
