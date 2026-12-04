@@ -348,8 +348,10 @@ zebra_finch_bm_draws <- zebra_finch_bm_draws |>
     experimental_middle = b_Intercept + b_Positionmiddle,
     experimental_end = b_Intercept + b_Positionend,
     typical_middle = b_Intercept + b_Positionmiddle + b_Grouptypical + `b_Grouptypical:Positionmiddle`,
-    typical_end = b_Intercept + b_Positionend + b_Grouptypical + `b_Grouptypical:Positionend`
+    typical_end = b_Intercept + b_Positionend + b_Grouptypical + `b_Grouptypical:Positionend`,
+    typical_middle_end = `b_Grouptypical:Positionend` - `b_Grouptypical:Positionmiddle`
 )
+
 ```
 
 Before we plot them, we need to pivot the table to its longer form. We also want to make sure that the new table reflects both categorical predictors, breaking the zebra finch group and the syllable position into separate columns.
@@ -378,7 +380,7 @@ Finally, we can plot the expected values in @fig-expected-values.
 zebra_finch_bm_epred |>
   ggplot(aes(x = epred, position)) +
   stat_halfeye(.width = c(0.5, 0.8, 0.95,1), aes(fill = after_stat(level)), interval_size_range = c(0,0)) +
-  scale_fill_brewer(na.translate = FALSE, palette = "green") + 
+  scale_fill_brewer(na.translate = FALSE, palette = "BuPu") + 
   facet_grid(cols = vars(group)) +
   labs(x = "Duration (log; ms)")
 
@@ -469,13 +471,9 @@ summarise(
   
 typ_diff_summary <- bind_rows(beg_mid_typ_summary,beg_end_typ_summary,mid_end_typ_summary)
 
-<<<<<<< HEAD
 row_names_typ <- data.frame(row.names = c("beg_mid_typ", "beg_end_typ", "mid_end_typ"))
 
 typ_diff_summary <- cbind(difference = rownames(row_names_typ), typ_diff_summary)
-=======
-typ_diff_summary <- cbind(difference = rownames(row_names), typ_diff_summary)
->>>>>>> 46506a409a0c9f85f0a0cff7b7f1ccfc499d00f5
 
 typ_diff_summary
 
@@ -486,31 +484,41 @@ typ_diff_summary
 It's worth noting that [@james-sakata2017] didn't try to make a direct comparison of the two bird groups, but in the interest of whether you could, we'll now look at our two interaction coefficients, $\beta_4$ and $\beta_5$ to see whether the two groups do have any similar biases in @tbl-interaction-coefficients.
 
 ```{r}
-<<<<<<< HEAD
 #| label: tbl-interaction-coefficients
-=======
-#| label: tbl-interaction-coefficients.
->>>>>>> 46506a409a0c9f85f0a0cff7b7f1ccfc499d00f5
 
 middle_typical_interaction <- zebra_finch_bm_draws |> 
   summarise(
     mean = mean(`b_Grouptypical:Positionmiddle`) |> round(2),
     sd = sd(`b_Grouptypical:Positionmiddle`) |> round(2),
-    `95%` = paste0("[", paste(quantile2(`b_Grouptypical:Positionmiddle`, c(0.025, 0.975)) |> round(2), collapse = ", "), "]"),
-    `80%` = paste0("[", paste(quantile2(`b_Grouptypical:Positionmiddle`, c(0.1, 0.9)) |> round(2), collapse = ", "), "]")
+    low_95 = quantile2(`b_Grouptypical:Positionmiddle`, 0.025) |> round(2),
+    high_95 = quantile2(`b_Grouptypical:Positionmiddle`, 0.975) |> round(2),
+    low_80 = quantile2(`b_Grouptypical:Positionmiddle`, 0.1) |> round(2),
+    high_80 = quantile2(`b_Grouptypical:Positionmiddle`, 0.9) |> round(2)
   )
 
 end_typical_interaction <- zebra_finch_bm_draws |> 
   summarise(
     mean = mean(`b_Grouptypical:Positionend`) |> round(2),
     sd = sd(`b_Grouptypical:Positionend`) |> round(2),
-    `95%` = paste0("[", paste(quantile2(`b_Grouptypical:Positionend`, c(0.025, 0.975)) |> round(2), collapse = ", "), "]"),
-    `80%` = paste0("[", paste(quantile2(`b_Grouptypical:Positionend`, c(0.1, 0.9)) |> round(2), collapse = ", "), "]")
+    low_95 = quantile2(`b_Grouptypical:Positionend`, 0.025) |> round(2),
+    high_95 = quantile2(`b_Grouptypical:Positionend`, 0.975) |> round(2),
+    low_80 = quantile2(`b_Grouptypical:Positionend`, 0.1) |> round(2),
+    high_80 = quantile2(`b_Grouptypical:Positionend`, 0.9) |> round(2)
   )
 
-interactions_summary <- bind_rows(middle_typical_interaction, end_typical_interaction)
+middle_end_typical_interaction <- zebra_finch_bm_draws |> 
+  summarise(
+    mean = mean(typical_middle_end) |> round(2),
+    sd = sd(typical_middle_end) |> round(2),
+    low_95 = quantile2(typical_middle_end, 0.025) |> round(2),
+    high_95 = quantile2(typical_middle_end, 0.975) |> round(2),
+    low_80 = quantile2(typical_middle_end, 0.1) |> round(2),
+    high_80 = quantile2(typical_middle_end, 0.9) |> round(2)
+  )
 
-row_names_2 <- data.frame(row.names = c("middle_typical_interaction", "end_typical_interaction"))
+interactions_summary <- bind_rows(middle_typical_interaction, end_typical_interaction, middle_end_typical_interaction)
+
+row_names_2 <- data.frame(row.names = c("middle_typical_interaction", "end_typical_interaction", "middle_end_typical_interaction"))
 
 interactions_summary <- cbind(difference = rownames(row_names_2), interactions_summary)
 
@@ -520,8 +528,44 @@ interactions_summary
 
 [OK admittedly this part is a bit hazy to me, perhaps because I have been staring at RStudio too long, but these interaction measures should show us whether there is an interaction between group vs. typical and both beginning vs. middle and beginning vs. end (can't figure out simple way to get at middle vs. end rn, I assume you can't just subtract the two from each other).]
 
+```{r}
+#| label: middle-ref-level
+
+zebra_finch_middle_reference <- bind_rows(zebra_finch_experimentally_tutored, zebra_finch_species_typical)|>
+  mutate(Position = factor(Position,
+                           levels = c("middle", "beginning", "end")))
+
+zebra_finch_bm_middle <- brm(
+  logDur ~ (Group * Position),
+  family = gaussian,
+  data = zebra_finch_middle_reference,
+  seed = 2309,
+  cores = 4,
+  file = "cache/zebra_finch_bm_middle"
+)
+
+summary(zebra_finch_bm_middle)
+
+zebra_finch_bm_middle_draws <- as_draws_df(zebra_finch_bm_middle)
+
+zebra_finch_bm_middle_draws |> 
+  summarise(
+    mean = mean(`b_Grouptypical:Positionend`) |> round(2),
+    sd = sd(`b_Grouptypical:Positionend`) |> round(2),
+    low_95 = quantile2(`b_Grouptypical:Positionend`, 0.025) |> round(2),
+    high_95 = quantile2(`b_Grouptypical:Positionend`, 0.975) |> round(2),
+    low_80 = quantile2(`b_Grouptypical:Positionend`, 0.1) |> round(2),
+    high_80 = quantile2(`b_Grouptypical:Positionend`, 0.9) |> round(2)
+  )
+
+
+```
+
 ## Discussion
 
 *Write a brief discussion of the your model results in light of the research question.*
+
+## Limitations
+There are several limitations to our reanalysis. Firstly, we worked with a processed dataset containing median data concerning logDur of each syllable within a bird’s motif rather than the raw dataset. 
 
 ## References
