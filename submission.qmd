@@ -469,9 +469,13 @@ summarise(
   
 typ_diff_summary <- bind_rows(beg_mid_typ_summary,beg_end_typ_summary,mid_end_typ_summary)
 
+<<<<<<< HEAD
 row_names_typ <- data.frame(row.names = c("beg_mid_typ", "beg_end_typ", "mid_end_typ"))
 
 typ_diff_summary <- cbind(difference = rownames(row_names_typ), typ_diff_summary)
+=======
+typ_diff_summary <- cbind(difference = rownames(row_names), typ_diff_summary)
+>>>>>>> 46506a409a0c9f85f0a0cff7b7f1ccfc499d00f5
 
 typ_diff_summary
 
@@ -482,7 +486,11 @@ typ_diff_summary
 It's worth noting that [@james-sakata2017] didn't try to make a direct comparison of the two bird groups, but in the interest of whether you could, we'll now look at our two interaction coefficients, $\beta_4$ and $\beta_5$ to see whether the two groups do have any similar biases in @tbl-interaction-coefficients.
 
 ```{r}
+<<<<<<< HEAD
 #| label: tbl-interaction-coefficients
+=======
+#| label: tbl-interaction-coefficients.
+>>>>>>> 46506a409a0c9f85f0a0cff7b7f1ccfc499d00f5
 
 middle_typical_interaction <- zebra_finch_bm_draws |> 
   summarise(
