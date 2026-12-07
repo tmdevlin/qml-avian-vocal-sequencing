@@ -18,7 +18,7 @@ editor:
 
 ## Background
 
-```{r}
+```{r, tidy=TRUE, tidy.opts=list(width.cutoff=45)}
 #| label: setup
 #| message: false
 #| warning: false
@@ -32,6 +32,9 @@ library(ggdist)
 library(tidybayes)
 library(rmarkdown)
 library(readxl)
+library(knitr)
+library(formatR)
+
 ```
 
 This project sets out to re-analyse the data in [@james-sakata2017].
@@ -94,7 +97,7 @@ The Compendium is structured thus:
 The original data is split into two different sheets, showing the median values of each syllable within a bird’s identified motif.
 We create a new column specifying bird group (called ‘Group’) for tutored experimentally birds vs species typical.
 
-```{r}
+```{r, tidy=TRUE, tidy.opts=list(width.cutoff=45)}
 #| label: read-data
 
 zebra_finch_experimentally_tutored <- read_excel("data/zebra-finch.xlsx", sheet = 1)|>
@@ -119,7 +122,7 @@ A Dur column is added where logDur is exponentiated, solely so we can see the un
 We have also changed the order levels of syllable position from the default alphabetical sorting to follow the logical order.
 Then, we check to make sure this has been implemented.
 
-```{r}
+```{r, tidy=TRUE, tidy.opts=list(width.cutoff=45)}
 #| label: position
 
 levels(zebra_finch$Position)
@@ -128,12 +131,12 @@ levels(zebra_finch$Position)
 
 @tbl-data shows a preview of the data.
 
-```{r}
+```{r, tidy=TRUE, tidy.opts=list(width.cutoff=45)}
 #| label: tbl-data
-#| tbl-cap: Preview of the data
+#| tbl-cap: Preview of the data.
 
 zebra_finch |>
-  select(BirdID, Position, PositionNumber, SyllableID, logDur) |>
+  select(BirdID, Position, PositionNumber, logDur) |>
   head(10) |>
   knitr::kable()
 
@@ -143,7 +146,7 @@ zebra_finch |>
 
 We find the total number of birds and the number of syllables in each group.
 
-```{r}
+```{r, tidy=TRUE, tidy.opts=list(width.cutoff=45)}
 #| label: bird-groups
 
 zebra_finch |>
@@ -153,17 +156,17 @@ zebra_finch |>
 
 By finding the number of instances for each Position Number in each Group, we find the possible Position Numbers (Experimentally Tutored: 1-8, Species Typical: 1-10).
 
-```{r}
+```{r, tidy=TRUE, tidy.opts=list(width.cutoff=45)}
 #| label: group-numbers
 
 zebra_finch |>
-  count(Group, PositionNumber)
+  count(Group, PositionNumber)|>
+  knitr::kable()
 ```
 
 Next, we find the number of instances each syllable position occurs (beginning, middle end) in each group, calculating the proportion occurring in each group.
 
-```{r}
-
+```{r, tidy=TRUE, tidy.opts=list(width.cutoff=45)}
 #| label: syllable-instances
 
 zebra_finch |>
@@ -172,37 +175,40 @@ zebra_finch |>
     mutate(
    tot = sum(n),
    prop = round(n / tot, 2)
-  )
+  )|>
+  knitr::kable()
 
 ```
 
-We obtain summary data (mean, sd, min, max) for the duration of syllables in each zebra finch group, data is rounded to 2dp.
+We obtain summary data (mean, sd, min, max) for the duration of syllables in each zebra finch group, data is rounded to 2dp. First we have the experimental group.
 
-```{r}
+```{r, tidy=TRUE, tidy.opts=list(width.cutoff=45)}
 #| label: summary-measures-species-typical
 
-DurSummaryExperimentally <- zebra_finch_species_typical |>
+DurSummaryTypically <- zebra_finch_species_typical |>
   group_by(Position) |>
    summarise(
    dur_mean = (mean(Dur)), dur_sd = (sd(Dur)),
    dur_min = (min(Dur)), dur_max = (max(Dur))
   )
 
-print(DurSummaryExperimentally)
+DurSummaryTypically
 
 ```
 
-```{r}
+Then, the species-typical group.
+
+```{r, tidy=TRUE, tidy.opts=list(width.cutoff=45)}
 #| label: summary-measures-experimental
 
-DurSummaryRandomly <- zebra_finch_experimentally_tutored |>
+DurSummaryExperimentally <- zebra_finch_experimentally_tutored |>
   group_by(Position) |>
     summarise(
     dur_mean = (mean(Dur)), dur_sd = (sd(Dur)),
     dur_min = (min(Dur)), dur_max = (max(Dur))
   )
 
-print(DurSummaryRandomly)
+DurSummaryExperimentally
 
 ```
 
@@ -210,9 +216,9 @@ print(DurSummaryRandomly)
 
 Each grey dot represents an individual syllable within a bird’s motif.
 
-```{r}
+```{r, tidy=TRUE, tidy.opts=list(width.cutoff=45)}
 #| label: fig-zebra-plot
-#| fig-cap: Violin and Jitter plot illustrating the distribution of syllable log duration across syllable position (beginning, middle, end) in experimentally tutored birds (left) vs species typical birds (right).
+#| fig-cap: "Violin and Jitter plot illustrating the distribution of syllable log duration across syllable position (beginning, middle, end) in experimentally tutored birds (left) vs species typical birds (right)."
 
 zebra_finch |>
   group_by(Position) |>
@@ -252,7 +258,7 @@ $$
 - $pos_{Mid}$ is 0 for beginning and ending, 1 for middle.
 - $pos_{End}$ is 0 for beginning and middle, 1 for ending.
 
-```{r}
+```{r, tidy=TRUE, tidy.opts=list(width.cutoff=45)}
 #| label: brms
 
 zebra_finch_bm <- brm(
@@ -272,7 +278,7 @@ Looking at our summary, we find that all our basic diagnostics are passed: the m
 We continue to perform a couple more diagnostics to ensure that our analysis results will be robust enough.
 First, we perform a pp_check to see whether the posterior predictive distributions adequately adhere to the empirical distributions.
 
-```{r}
+```{r, tidy=TRUE, tidy.opts=list(width.cutoff=45)}
 #| label: pp_check
 
 pp_check(zebra_finch_bm, ndraws=15)
@@ -281,7 +287,7 @@ pp_check(zebra_finch_bm, ndraws=15)
 
 Satisfied that the graph is (relatively) similar, we go on to look at the MCMC trace plot, to ensure that the parameter space of each of our parameters has been adequately checked.
 
-```{r}
+```{r, tidy=TRUE, tidy.opts=list(width.cutoff=45)}
 #| label: mcmc_trace
 
 mcmc_trace(zebra_finch_bm, regex_pars = "^b_|sigma")
@@ -290,7 +296,7 @@ mcmc_trace(zebra_finch_bm, regex_pars = "^b_|sigma")
 
 These all look decent, especially considering the number of parameter spaces we've needed to explore, so now it's time to go on to checking out the posterior draws our model has sampled.
 
-```{r}
+```{r, tidy=TRUE, tidy.opts=list(width.cutoff=45)}
 #| label: extracting-posterior-draws
 #| message: false
 #| warning: false
@@ -311,7 +317,7 @@ In @fig-post-draws-coefficient we'll plot the following coefficients from the mo
 - `b_Grouptypical:Positionmiddle`: adjustment that shows the interaction of the main effect  for the species-typical group and the middle position.
 - `b_Grouptypical:Positionend`: adjustment that shows the interaction of the main effect  for the species-typical group and the end position.
 
-```{r}
+```{r, tidy=TRUE, tidy.opts=list(width.cutoff=60)}
 #| label: fig-post-draws-coefficient
 #| fig-cap: "Plot of the density of posterior draws of model coefficients."
 
@@ -324,7 +330,7 @@ zebra_finch_bm_draws_long |>
 
 Now, we'll get summary measures for the posterior draws in @tbl-post-draws-summary-measures, including the mean, SD, 95% CrI and 80% CrI.
 
-```{r}
+```{r, tidy=TRUE, tidy.opts=list(width.cutoff=45)}
 #| label: tbl-post-draws-summary-measures
 #| tbl-cap: "Summary measures of the posterior draws of regression coefficients from our regression model."
 
@@ -336,10 +342,10 @@ fixef(zebra_finch_bm, probs = c(0.025, 0.975, 0.1, 0.9)) |>
 
 ```
 
-Now that we've got our coefficients, we can calculate the expected values of logDur. This is putting our earlier formula into practice.
+Now that we've got our coefficients, we can calculate the expected values of logDur. This is putting our earlier formula into practice. We also are adding one more variable, typical_middle_end, which will allows us to calculate the difference between our two interaction coefficients to get a third, showing the interaction of the two zebra finch groups in comparing the middle and end syllable.
 
-```{r}
-#| label: fig-posterior-draws
+```{r, tidy=TRUE, tidy.opts=list(width.cutoff=45)}
+#| label: posterior-draws
 
 zebra_finch_bm_draws <- zebra_finch_bm_draws |>
   mutate(
@@ -356,7 +362,7 @@ zebra_finch_bm_draws <- zebra_finch_bm_draws |>
 
 Before we plot them, we need to pivot the table to its longer form. We also want to make sure that the new table reflects both categorical predictors, breaking the zebra finch group and the syllable position into separate columns.
 
-```{r}
+```{r, tidy=TRUE, tidy.opts=list(width.cutoff=45)}
 #| label: pivot-table
 #| warning: false
 
@@ -373,8 +379,9 @@ zebra_finch_bm_epred <- zebra_finch_bm_epred |>
 
 Finally, we can plot the expected values in @fig-expected-values.
 
-```{r}
+```{r, tidy=TRUE, tidy.opts=list(width.cutoff=45)}
 #| label: fig-expected-values
+#| fig-cap: "Plot of expected values of log Duration for both the experimental and typical groups, broken down by position."
 
 
 zebra_finch_bm_epred |>
@@ -385,12 +392,14 @@ zebra_finch_bm_epred |>
   labs(x = "Duration (log; ms)")
 
 ```
+
 At first glance, we can notice that the logDur does seem to shift syllable to syllable, and there are similarities between the two groups we're looking at. Rather than just eyeballing it, however, let's turn to H1 and calculate how different each position is from the other two, which will give us three comparisons in total.
 
-Because we have multiple comparisons, we'll calculate the differences for each and combine them all into a single tibble.
+Because we have multiple comparisons, we'll calculate the differences for each and combine them all into a single tibble.First, we’ll look at the summary measure of the experimentally tutored group in Table 3 and compare beginning and middle, beginning and end, and end and middle syllable logDur.
 
-```{r}
+```{r, tidy=TRUE, tidy.opts=list(width.cutoff=45)}
 #| label: tbl-pos-diff-experimental
+#| tbl-cap: "Summary measures for the differences in position for the experimental zebra finch group."
 
 beg_mid_exp_summary <- zebra_finch_bm_draws |>
   mutate(
@@ -428,16 +437,17 @@ row_names <- data.frame(row.names = c("beg_mid_exp", "beg_end_exp", "mid_end_exp
 
 exp_diff_summary <- cbind(difference = rownames(row_names), exp_diff_summary)
 
-exp_diff_summary
+exp_diff_summary |> knitr::kable(digits = 2)
 
 ```
 
-[FILL IN SOME LEVEL OF ANALYSIS HERE]
+For the experimental group, we are seeing differences between each group, with a slight decrease in logDur from beginning to middle, a slight increase from beginning to end, and the largest increase when comparing middle and end.
 
-Now, let's take a look at the species-typical group in @tbl-pos-diff-typical, and recreate the same type of table for comparison.
+Then we do the same thing, but with the typically tutored group, shown in @tbl-pos-diff-typical.
 
-```{r}
+```{r, tidy=TRUE, tidy.opts=list(width.cutoff=45)}
 #| label: tbl-pos-diff-typical
+#| tbl-cap: "Summary measures for the differences in position for the species-typical zebra finch group."
 
 beg_mid_typ_summary <- zebra_finch_bm_draws |>
   mutate(
@@ -475,16 +485,17 @@ row_names_typ <- data.frame(row.names = c("beg_mid_typ", "beg_end_typ", "mid_end
 
 typ_diff_summary <- cbind(difference = rownames(row_names_typ), typ_diff_summary)
 
-typ_diff_summary
+typ_diff_summary|> knitr::kable(digits = 2)
 
 ```
 
-[MORE ANALYSIS HERE]
+Again, there are differences in each of the group seemingly, but a much smaller decrease between the beginning and middle. 
 
-It's worth noting that [@james-sakata2017] didn't try to make a direct comparison of the two bird groups, but in the interest of whether you could, we'll now look at our two interaction coefficients, $\beta_4$ and $\beta_5$ to see whether the two groups do have any similar biases in @tbl-interaction-coefficients.
+It's worth noting that [@james-sakata2017] didn't try to make a direct comparison of the two bird groups — it was more a question on whether the two showed the same tendencies — but we will check to see if there is any statistical similarity. To do so, we'll now look at our two interaction coefficients, $\beta_4$ and $\beta_5$ to see whether the two groups do have any similar biases in @tbl-interaction-coefficients. To get the third interaction, between the middle and end syllables, we will use the variable we created earlier that subtracted 
 
-```{r}
+```{r, tidy=TRUE, tidy.opts=list(width.cutoff=45)}
 #| label: tbl-interaction-coefficients
+#| tbl-cap: "The analysis of the interaction coefficients to show how the log Duration changes from position to position depending on the zebra finch group."
 
 middle_typical_interaction <- zebra_finch_bm_draws |> 
   summarise(
@@ -522,50 +533,44 @@ row_names_2 <- data.frame(row.names = c("middle_typical_interaction", "end_typic
 
 interactions_summary <- cbind(difference = rownames(row_names_2), interactions_summary)
 
-interactions_summary
+interactions_summary |> knitr::kable(digits = 2)
 
 ```
 
 [OK admittedly this part is a bit hazy to me, perhaps because I have been staring at RStudio too long, but these interaction measures should show us whether there is an interaction between group vs. typical and both beginning vs. middle and beginning vs. end (can't figure out simple way to get at middle vs. end rn, I assume you can't just subtract the two from each other).]
 
-```{r}
-#| label: middle-ref-level
-
-zebra_finch_middle_reference <- bind_rows(zebra_finch_experimentally_tutored, zebra_finch_species_typical)|>
-  mutate(Position = factor(Position,
-                           levels = c("middle", "beginning", "end")))
-
-zebra_finch_bm_middle <- brm(
-  logDur ~ (Group * Position),
-  family = gaussian,
-  data = zebra_finch_middle_reference,
-  seed = 2309,
-  cores = 4,
-  file = "cache/zebra_finch_bm_middle"
-)
-
-summary(zebra_finch_bm_middle)
-
-zebra_finch_bm_middle_draws <- as_draws_df(zebra_finch_bm_middle)
-
-zebra_finch_bm_middle_draws |> 
-  summarise(
-    mean = mean(`b_Grouptypical:Positionend`) |> round(2),
-    sd = sd(`b_Grouptypical:Positionend`) |> round(2),
-    low_95 = quantile2(`b_Grouptypical:Positionend`, 0.025) |> round(2),
-    high_95 = quantile2(`b_Grouptypical:Positionend`, 0.975) |> round(2),
-    low_80 = quantile2(`b_Grouptypical:Positionend`, 0.1) |> round(2),
-    high_80 = quantile2(`b_Grouptypical:Positionend`, 0.9) |> round(2)
-  )
-
-
-```
-
 ## Discussion
 
 *Write a brief discussion of the your model results in light of the research question.*
 
+
+Overall, it seems like the logDur of the experimentally tutored finches being longer than those of the typically tutored finches. Looking at @tbl-regression-model, the logDur of the beginning syllable of the experimentally tutored birds ranging from 1.76 to 2.08 while the typically tutored finches’ beginning syllable ranging from 1.7 to 1.94; the middle syllable ranging from 1.72 to 1.89 in the experimentally tutored finches and 1.69 to 1.86 in the typically tutored; and the end syllable ranging from 1.91 to 2.22 in the experimentally tutored finches and 1.9 to 2.13 in the typically tutored finches.
+
+```{r, tidy=TRUE, tidy.opts=list(width.cutoff=45)}
+#| label: tbl-regression-model
+#| tbl-cap: "Regression coefficients from the Bayesian Gaussian regression model of logDur."
+
+fixef(zebra_finch_bm) |> knitr::kable(digits = 2)
+
+```
+
+```{r, tidy=TRUE, tidy.opts=list(width.cutoff=45)}
+#| label: tbl-expected-values
+#| warning: false
+#| tbl-cap: "The mean, standard deviation, and 95% critical interval of the expected values of logDur, by zebra finch group and syllable position."
+
+zebra_finch_bm_epred |>
+  group_by(group, position) |>
+  summarise(
+    mean = mean(epred),
+    SD = sd(epred),
+    `95%` = paste0("[", paste(quantile2(epred, c(0.025, 0.975)) |> round(2), collapse = ", "), "]")
+  ) |>
+  knitr::kable(digits = 2)
+
+```
+
 ## Limitations
-There are several limitations to our reanalysis. Firstly, we worked with a processed dataset containing median data concerning logDur of each syllable within a bird’s motif rather than the raw dataset. 
+There are several limitations to our reanalysis. Firstly, we worked with a processed data set containing median data concerning logDur of each syllable within a bird’s motif rather than the raw data set. 
 
 ## References
