@@ -1,6 +1,7 @@
 project:
   title: "QML assessment"
   execute-dir: project
+  output-dir: report
 
 format:
   html:

@@ -6,8 +6,6 @@ format:
   html: default
   pdf: default
 bibliography: ../references.bib
-project:
-  execute-dir: project
 editor: 
   markdown: 
     wrap: sentence
@@ -79,7 +77,8 @@ The Compendium is structured thus:
 
 - The `data` folder contains the data from James & Sakata (2017) in data and a cache folder which contains the cached output of the brms model we fit below. We will read these files and merge them into a single data frame below.
 - `zebra-finch.xlsx` has two sheets with the experimental data, one for experimentally tutored zebra finches and one for zebra finches taken from another study for comparative purposes.
-- The analysis file is `submission.qmd`. Running the code in this file will reproduce the analysis (note that the Bayesian model is cached, so the Bayesian model will not be fit again when running the code).
+- The `code` folder contains the analysis file `submission.qmd`. Running the code in this file will reproduce the analysis (note that the Bayesian model is cached, so the Bayesian model will not be fit again when running the code).
+- The `report` folder will show the PDF rendered version of the full report.
 
 ## Data
 
