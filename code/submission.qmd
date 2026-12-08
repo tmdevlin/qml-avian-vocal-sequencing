@@ -5,7 +5,9 @@ date: last-modified
 format:
   html: default
   pdf: default
-bibliography: references.bib
+bibliography: ../references.bib
+project:
+  execute-dir: project
 editor: 
   markdown: 
     wrap: sentence
@@ -47,7 +49,7 @@ Three variables were compared when looking at the beginning, middle and end syll
 They found that, despite being tutored with randomised songs, the zebra finches still preferred placing syllables in particular positions in the motif; preferences that mirrored ones by zebra finches tutored with species-typical song.
 Figure 1, taken from James & Sakata (2017), shows the mean log duration, log amplitude and mean frequency of the beginning, middle and end syllables in both populations of finches.
 
-![Table taken from Sakata (2017) showing six jitter graphs: the top row has three graphs showing mean frequency, duration, and mean amplitude for the beginning, middle, and end part of the experimental bird group. The bottom row has the same for the species-typical group. All graphs have their mean marked, as well as differences the original paper mentioned are significant.](images/Sakata_Table.jpeg)
+![Table taken from Sakata (2017) showing six jitter graphs: the top row has three graphs showing mean frequency, duration, and mean amplitude for the beginning, middle, and end part of the experimental bird group. The bottom row has the same for the species-typical group. All graphs have their mean marked, as well as differences the original paper mentioned are significant.](../images/Sakata_Table.jpeg)
 
 Both populations show a preference for longer syllables at the beginning and end of the motif than syllables in the middle, with syllables produced at the end being longer ones produced in the beginning.
 This re-analysis will focus on the duration of the beginning, middle and end syllables in both populations. As the data provided by the initial paper is provided in log form, we have decided to adhere to that by treating the logged data.
