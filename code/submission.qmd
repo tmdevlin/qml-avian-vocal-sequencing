@@ -72,7 +72,7 @@ The critical quantities we will use to address the Research Hypotheses are:
 
 ### Open Research statement
 
-The Research Compendium of this study (including data and code) is available at \[INSERT LINK HERE\].
+The Research Compendium of this study (including data and code) is available at <https://github.com/tmdevlin/qml-avian-vocal-sequencing>.
 The Compendium is structured thus:
 
 - The `data` folder contains the data from James & Sakata (2017) in data and a cache folder which contains the cached output of the brms model we fit below. We will read these files and merge them into a single data frame below.
@@ -310,7 +310,7 @@ zebra_finch_bm_draws_long <- zebra_finch_bm_draws |>
 In @fig-post-draws-coefficient we'll plot the following coefficients from the model:
 
 - `b_Intercept`: mean log duration for the beginning syllable of the experimental zebra finch group.
-- `b_Grouptypical`: difference between mean log durations for the beginning syllable of the experimental the species-typical group.
+- `b_Grouptypical`: difference between mean log durations for the beginning syllable of the experimental and the species-typical group.
 - `b_Positionmiddle`: difference between the mean log duration for the beginning syllable and the middle syllables.
 - `b_Positionend`: difference between the mean log duration for the beginning syllable and the end syllable.
 - `b_Grouptypical:Positionmiddle`: adjustment that shows the interaction of the main effect for the species-typical group and the middle position.
@@ -343,7 +343,7 @@ fixef(zebra_finch_bm, probs = c(0.025, 0.975, 0.1, 0.9)) |>
 
 Now that we've got our coefficients, we can calculate the expected values of logDur. This is putting our earlier formula into practice.
 
-We made an additional column, typical_middle_end, in order to get an additional interaction between the middle and end syllables later in Table 5. We chose to simply use the expected values b_Grouptypical:Positionend and b_Grouptypical:Positionmiddle and subtract the two in order to get the remaining expected value as subtracting typical_middle (b_Intercept + b_Positionmiddle + b_Grouptypical + ‘b_Grouptypical:Positionend’) from typical_end (b_Intercept + b_Positionend + b_Grouptypical + ‘b_Grouptypical:Positionmiddle) would cancel out b_Intercept and b_Grouptypical (and what would happen to b_Positionmiddle and b_Positionend??), leaving us with subtracting b_Grouptypical:Positionend from b_Grouptypical:Positionmiddle.
+We made an additional column, typical_middle_end, in order to get an additional interaction between the middle and end syllables later in Table 5. We subtracted b_Grouptypical:Positionend from b_Grouptypical:Positionmiddle, which corresponds to subtracting the middle from the end per each bird group and then dealing with the remaining interaction coefficients.
 
 ```{r, tidy=TRUE, tidy.opts=list(width.cutoff=45)}
 #| label: posterior-draws
@@ -557,7 +557,7 @@ diff_summary|> knitr::kable(digits = 2)
 ```
 This direct comparison, however, would assume that these two bird populations are starting from the same baseline. It's possible that while the birds don't start at the same logDur, the relationships between the two groups from one syllable to the next correspond.
 
-To understand that, we can look at $\beta_4$ and $\beta_5$ to see whether the two groups have similar biases in @tbl-interaction-coefficients. To get the third interaction, between the middle and end syllables, we will use the variable we created earlier that subtracted the second interaction coefficient from the first, which will give us the third coefficient we need.
+To understand that, we can look at $\beta_4$ and $\beta_5$ to see whether the two groups have similar biases in @tbl-interaction-coefficients. To get the third interaction, we use the value calculated above that boils down to $\beta_5$ minus $\beta_4$.
 
 ```{r, tidy=TRUE, tidy.opts=list(width.cutoff=45)}
 #| label: tbl-interaction-coefficients
@@ -605,8 +605,6 @@ interactions_summary |> knitr::kable(digits = 2)
 
 @tbl-interaction-coefficients shows the interactions, the first being the interaction between the experimental and typical groups and the difference between the beginning and middle syllable. The second is the interaction between the two groups and the difference between the beginning and end syllable. The third is the interaction between the groups and the difference between the middle and end syllable.
 
-Going back to our expected values, we made an additional column, the typical_middle_end. This was in order to get this last interaction as, before making this extra column, we had no way of getting an interaction between these two last syllable positions given that the beginning syllable was our references.
-
 At 95% confidence, the duration in the motifs of birds tutored on species-typical song of middle syllables decreases relative to initial syllables by 0.10 log ms less than that of experimentally tutored birds, increases relative to the same by 0.05 log ms more for final syllables, and therefore increases by 0.05 log ms less from middle to final syllables.
 
 ## Limitations
@@ -628,23 +626,8 @@ Our hypotheses, restated:
 - H1: Zebra finches tutored with randomised sequences of syllables will show patterns in their motifs, with duration per syllable varying depending on whether it occurs at the beginning, middle or end of the motif.
 - H2: Zebra finches tutored on species-typical song will show similar biases for certain syllable durations at the beginning, middle and end of their motifs.
 
-Regarding H1, our findings concur with those of James and Sakata in that the results provide support for systematic restructuring of the randomised song on which experimentally tutored finches were reared, with marked differences between average syllable duration depending on its position within the motif. Motif-final syllables were generally the longest, followed by motif-initial, with middle syllables the shortest.
+Regarding H1, our findings concur with those of @james-sakata2017 in that the results provide support for systematic restructuring of the randomised song on which experimentally tutored finches were reared, with marked differences between average syllable duration depending on its position within the motif. Motif-final syllables were generally the longest, followed by motif-initial, with middle syllables the shortest.
 
 As for H2, experimentally tutored birds showed broadly similar patterns in their song to those of birds tutored on species-typical song. A key discrepancy was noted, however. Though the syllables of experimentally tutored finches were consistently longer, this difference was notably lesser for middle syllables, and cannot be said to constitute a regular pattern.
-
-The original study found similarities in duration between the experimentally tutored and typically tutored groups. They found that syllable duration significantly varied across position, with end syllables being significantly longer than syllables in the beginning and middle position.
-
-The present study conducted a Bayesian reanalysis of data collected by @james-sakata2017, which investigated the extent to which learning biases or other non-cultural factors can explain species-wide tendencies in the song structure of zebra finches.
-
-Our findings concur with those of James and Sakata in that the results provide support for systematic restructuring of the training data, with marked differences between average syllable duration depending on its position within the motif.
-
-At 95% confidence, motif-initial syllables averaged between 1.87 and 2.02 logged milliseconds (log ms), middle syllables averaged between 1.77 and 1.86 log ms, and motif-final syllables averaged between 2.01 and 2.17 log ms. The data is summarised in Table 3.
-
-```{r, tidy=TRUE, tidy.opts=list(width.cutoff=45)}
-#| label: tbl-regression-model
-#| tbl-cap: "Regression coefficients from the Bayesian Gaussian regression model of logDur."
-
-fixef(zebra_finch_bm) |> knitr::kable(digits = 2)
-```
 
 ## References
