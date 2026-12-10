@@ -1,0 +1,1658 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.19">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Group 2">
+<meta name="dcterms.date" content="2026-12-10">
+
+<title>QML 2026 Data analysis report</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="submission_files/libs/clipboard/clipboard.min.js"></script>
+<script src="submission_files/libs/quarto-html/quarto.js" type="module"></script>
+<script src="submission_files/libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="submission_files/libs/quarto-html/popper.min.js"></script>
+<script src="submission_files/libs/quarto-html/tippy.umd.min.js"></script>
+<script src="submission_files/libs/quarto-html/anchor.min.js"></script>
+<link href="submission_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="submission_files/libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="submission_files/libs/bootstrap/bootstrap.min.js"></script>
+<link href="submission_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="submission_files/libs/bootstrap/bootstrap-917079515d91bccb85b543faf8aa8bb6.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="quarto-light">
+
+<div id="quarto-content" class="page-columns page-rows-contents page-layout-article">
+<div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+<div class="quarto-alternate-formats"><h2>Other Formats</h2><ul><li><a href="submission.pdf"><i class="bi bi-file-pdf"></i>PDF</a></li></ul></div></div>
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">QML 2026 Data analysis report</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Author</div>
+    <div class="quarto-title-meta-contents">
+             <p>Group 2 </p>
+          </div>
+  </div>
+    
+    <div>
+    <div class="quarto-title-meta-heading">Published</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">December 10, 2026</p>
+    </div>
+  </div>
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<tbody>
+<tr class="odd">
+<td>Group Project title</td>
+<td>A Bayesian reanalysis of learning biases in avian vocal sequencing</td>
+</tr>
+<tr class="even">
+<td>Group members</td>
+<td>B304624, B323780, B239229, B246324, B196041</td>
+</tr>
+</tbody>
+</table>
+<section id="background" class="level2" data-number="1">
+<h2 data-number="1" class="anchored" data-anchor-id="background"><span class="header-section-number">1</span> Background</h2>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">theme_set</span>(<span class="fu">theme_light</span>())</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(brms)</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(bayesplot)</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(posterior)</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggdist)</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidybayes)</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(rmarkdown)</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(readxl)</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(knitr)</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(formatR)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>This project sets out to re-analyse the data in <span class="citation" data-cites="james-sakata2017">James and Sakata (<a href="#ref-james-sakata2017" role="doc-biblioref">2017</a>)</span>. The article explored whether zebra finches learned song sequences through cultural propagation or biological predispositions. They drew some connections to music and speech in humans; suggesting that the sensorimotor processes shared across a variety of vertebrates may underlie “universals” in phonological, prosodic, and musical patterns like those in humans.</p>
+<p>Zebra finches bred and raised in the lab were tutored with randomised, unbiased synthesised song stimuli made to sound like zebra finch song, but lacking sequence consistency. The sequences consisted of five typical zebra finch song elements (“syllables”) selected from males in other lab environments. The experimentally tutored finches’ “motifs”, zebra finch songs consisting of syllables arranged into stereotyped sequences, were analysed and compared to a repository of motifs from zebra finch populations raised in labs and tutored with species-typical song stimuli. Three variables were compared when looking at the beginning, middle and end syllables: duration, frequency and amplitude.</p>
+<p>The paper found that, despite being tutored with randomised songs, the zebra finches still preferred placing syllables in particular positions in the motif; preferences that tended toward ones by zebra finches tutored with species-typical song. Figure 1, taken from <span class="citation" data-cites="james-sakata2017">James and Sakata (<a href="#ref-james-sakata2017" role="doc-biblioref">2017</a>)</span>, shows the mean log duration, log amplitude and mean frequency of the beginning, middle and end syllables in both populations of finches.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../images/Sakata_Table.jpeg" class="img-fluid figure-img"></p>
+<figcaption>Table taken from Sakata (2017) showing six jitter graphs: the top row has three graphs showing mean frequency, duration, and mean amplitude for the beginning, middle, and end part of the experimental bird group. The bottom row has the same for the species-typical group. All graphs have their mean marked, as well as differences the original paper mentioned are significant.</figcaption>
+</figure>
+</div>
+<p>Both populations show a preference for longer syllables at the beginning and end of the motif than syllables in the middle, with syllables produced at the end being longer ones produced in the beginning. This re-analysis will focus on the duration of the beginning, middle and end syllables in both populations.</p>
+<section id="research-questionshypotheses" class="level3" data-number="1.1">
+<h3 data-number="1.1" class="anchored" data-anchor-id="research-questionshypotheses"><span class="header-section-number">1.1</span> Research Questions/Hypotheses</h3>
+<p>If innate biological predispositions rather than cultural learning drive the acoustic properties of zebra finch syllables, then we will see similar syllable durations by position between experimentally-tutored and species-typical zebra finch song.</p>
+<p>Based on this, we will assess the following hypothesis:</p>
+<ul>
+<li>H1: Zebra finches tutored with randomised sequences of syllables will show patterns in their motifs, with duration per syllable varying depending on whether it occurs at the beginning, middle or end of the motif.</li>
+<li>H2: Zebra finches tutored on species-typical song will show similar biases for certain syllable durations at the beginning, middle and end of their motifs.</li>
+</ul>
+</section>
+</section>
+<section id="methods" class="level2" data-number="2">
+<h2 data-number="2" class="anchored" data-anchor-id="methods"><span class="header-section-number">2</span> Methods</h2>
+<p>The data we are using for our reanalysis is not the raw data from the study as we only got access to the processed data. As the duration data and analysis provided by the initial paper is provided in log form, rather than exponentialise the values to get plain duration we have decided to adhere to that by treating the logged data and make the comparison to the original more straightforward.</p>
+<p>The data underwent the following processes; Monte Carlo simulations were run to assess the significance of acoustic alternations in each bird’s motif, then the mean frequency, duration and amplitude was measured for each rendition of each syllable in every bird’s motif.</p>
+<p>In order to assess our hypothesis, we will fit a Bayesian regression model to the syllable durations as a function of syllable position (beginning, middle or end), in interaction with population groups that were either experimentally tutored or tutored with species-typical song. The critical quantities we will use to address the Research Hypotheses are:</p>
+<ul>
+<li>H1: Differences in mean syllable duration by position in the experimental group.</li>
+<li>H2: Similar differences in mean syllable duration by position in the species-typical group.</li>
+</ul>
+<section id="open-research-statement" class="level3" data-number="2.1">
+<h3 data-number="2.1" class="anchored" data-anchor-id="open-research-statement"><span class="header-section-number">2.1</span> Open Research statement</h3>
+<p>The Research Compendium of this study (including data and code) is available at <a href="https://github.com/tmdevlin/qml-avian-vocal-sequencing" class="uri">https://github.com/tmdevlin/qml-avian-vocal-sequencing</a>. The Compendium is structured as follows:</p>
+<ul>
+<li>The <code>data</code> folder contains the data from James &amp; Sakata (2017) and a cache folder which contains the cached output of the brms model we fit below.</li>
+<li><code>zebra-finch.xlsx</code> has two sheets with the experimental data, one for experimentally tutored zebra finches and one for zebra finches taken from another study for comparative purposes. We will read these sheets and merge them into a single data frame below.</li>
+<li>The <code>code</code> folder contains the analysis file <code>submission.qmd</code>. Running the code in this file will reproduce the analysis (note that the Bayesian model is cached, so the Bayesian model will not be fit again when running the code).</li>
+<li>The <code>report</code> folder will show the PDF rendered version of the full report.</li>
+</ul>
+</section>
+</section>
+<section id="data" class="level2" data-number="3">
+<h2 data-number="3" class="anchored" data-anchor-id="data"><span class="header-section-number">3</span> Data</h2>
+<section id="read-and-process-the-data" class="level3" data-number="3.1">
+<h3 data-number="3.1" class="anchored" data-anchor-id="read-and-process-the-data"><span class="header-section-number">3.1</span> Read and process the data</h3>
+<p>The original data is split into two different sheets, showing the median values of each syllable within a bird’s identified motif.</p>
+<p>We create a new column specifying bird group (called ‘Group’) for tutored experimentally birds vs species typical.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>zebra_finch_experimentally_tutored <span class="ot">&lt;-</span> <span class="fu">read_excel</span>(<span class="st">"data/zebra-finch.xlsx"</span>,</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>    <span class="at">sheet =</span> <span class="dv">1</span>) <span class="sc">|&gt;</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">Group =</span> <span class="st">"experimental"</span>, <span class="at">Position =</span> <span class="fu">factor</span>(Position,</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>        <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"beginning"</span>, <span class="st">"middle"</span>, <span class="st">"end"</span>)),</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>        )</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>zebra_finch_species_typical <span class="ot">&lt;-</span> <span class="fu">read_excel</span>(<span class="st">"data/zebra-finch.xlsx"</span>,</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">sheet =</span> <span class="dv">2</span>) <span class="sc">|&gt;</span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">Group =</span> <span class="st">"typical"</span>, <span class="at">BirdID =</span> <span class="fu">as.character</span>(BirdID),</span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>        <span class="at">Position =</span> <span class="fu">factor</span>(<span class="fu">tolower</span>(Position), <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"beginning"</span>,</span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>            <span class="st">"middle"</span>, <span class="st">"end"</span>)))</span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>zebra_finch <span class="ot">&lt;-</span> <span class="fu">bind_rows</span>(zebra_finch_experimentally_tutored,</span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>    zebra_finch_species_typical) <span class="sc">|&gt;</span></span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">Position =</span> <span class="fu">factor</span>(Position, <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"beginning"</span>,</span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a>        <span class="st">"middle"</span>, <span class="st">"end"</span>)))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>A Dur column is added where logDur is exponentiated, solely so we can see the unadjusted values, though our analysis will use the logDur values. We have also changed the order levels of syllable position from the default alphabetical sorting to follow the logical order. Then, we check to make sure this has been implemented.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">levels</span>(zebra_finch<span class="sc">$</span>Position)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "beginning" "middle"    "end"      </code></pre>
+</div>
+</div>
+<p><a href="#tbl-data" class="quarto-xref">Table&nbsp;1</a> shows a preview of the data.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>zebra_finch <span class="sc">|&gt;</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>    <span class="fu">select</span>(BirdID, Position, PositionNumber, logDur) <span class="sc">|&gt;</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>    <span class="fu">head</span>(<span class="dv">10</span>) <span class="sc">|&gt;</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>    knitr<span class="sc">::</span><span class="fu">kable</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="tbl-data" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-data-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;1: Preview of the data.
+</figcaption>
+<div aria-describedby="tbl-data-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="cell caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: left;">BirdID</th>
+<th style="text-align: left;">Position</th>
+<th style="text-align: right;">PositionNumber</th>
+<th style="text-align: right;">logDur</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">pu13pu14</td>
+<td style="text-align: left;">beginning</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1.716344</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">pu13pu14</td>
+<td style="text-align: left;">middle</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">1.631793</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">pu13pu14</td>
+<td style="text-align: left;">end</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">2.048408</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">pu15pu16</td>
+<td style="text-align: left;">beginning</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1.638523</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">pu15pu16</td>
+<td style="text-align: left;">middle</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">1.965476</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">pu15pu16</td>
+<td style="text-align: left;">middle</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">1.677781</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">pu15pu16</td>
+<td style="text-align: left;">middle</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">1.833550</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">pu15pu16</td>
+<td style="text-align: left;">end</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">2.213075</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">pu17pu18</td>
+<td style="text-align: left;">beginning</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1.986904</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">pu17pu18</td>
+<td style="text-align: left;">middle</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">1.669429</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+</section>
+<section id="descriptive-statistics" class="level3" data-number="3.2">
+<h3 data-number="3.2" class="anchored" data-anchor-id="descriptive-statistics"><span class="header-section-number">3.2</span> Descriptive statistics</h3>
+<p>We find the total number of birds and the number of syllables in each group.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>zebra_finch <span class="sc">|&gt;</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>    <span class="fu">distinct</span>(BirdID, Group) <span class="sc">|&gt;</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>    <span class="fu">count</span>(Group)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 2 × 2
+  Group            n
+  &lt;chr&gt;        &lt;int&gt;
+1 experimental    45
+2 typical         61</code></pre>
+</div>
+</div>
+<p>Next, we find the number of instances each syllable position occurs (beginning, middle end) in each group, calculating the proportion occurring in each group.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>zebra_finch <span class="sc">|&gt;</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>    <span class="fu">count</span>(Group, Position) <span class="sc">|&gt;</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>    <span class="fu">group_by</span>(Group) <span class="sc">|&gt;</span></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">tot =</span> <span class="fu">sum</span>(n), <span class="at">prop =</span> <span class="fu">round</span>(n<span class="sc">/</span>tot, <span class="dv">2</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>    knitr<span class="sc">::</span><span class="fu">kable</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Group</th>
+<th style="text-align: left;">Position</th>
+<th style="text-align: right;">n</th>
+<th style="text-align: right;">tot</th>
+<th style="text-align: right;">prop</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">experimental</td>
+<td style="text-align: left;">beginning</td>
+<td style="text-align: right;">45</td>
+<td style="text-align: right;">200</td>
+<td style="text-align: right;">0.22</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">experimental</td>
+<td style="text-align: left;">middle</td>
+<td style="text-align: right;">110</td>
+<td style="text-align: right;">200</td>
+<td style="text-align: right;">0.55</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">experimental</td>
+<td style="text-align: left;">end</td>
+<td style="text-align: right;">45</td>
+<td style="text-align: right;">200</td>
+<td style="text-align: right;">0.22</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">typical</td>
+<td style="text-align: left;">beginning</td>
+<td style="text-align: right;">61</td>
+<td style="text-align: right;">267</td>
+<td style="text-align: right;">0.23</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">typical</td>
+<td style="text-align: left;">middle</td>
+<td style="text-align: right;">145</td>
+<td style="text-align: right;">267</td>
+<td style="text-align: right;">0.54</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">typical</td>
+<td style="text-align: left;">end</td>
+<td style="text-align: right;">61</td>
+<td style="text-align: right;">267</td>
+<td style="text-align: right;">0.23</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p>We obtain summary data (mean, sd, min, max) for the duration of syllables in each zebra finch group, data is rounded to 2dp.</p>
+<p>First we have the experimental group. We chose to include the mean in our summary, and not the median, as our data only includes positive continuous numeric variables with no significant outliers.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>logDurSummaryTypically <span class="ot">&lt;-</span> zebra_finch_species_typical <span class="sc">|&gt;</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>    <span class="fu">group_by</span>(Position) <span class="sc">|&gt;</span></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>    <span class="fu">summarise</span>(<span class="at">log_dur_mean =</span> (<span class="fu">mean</span>(logDur)) <span class="sc">|&gt;</span></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>        <span class="fu">round</span>(<span class="dv">2</span>), <span class="at">log_dur_sd =</span> (<span class="fu">sd</span>(logDur)) <span class="sc">|&gt;</span></span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>        <span class="fu">round</span>(<span class="dv">2</span>), <span class="at">log_dur_min =</span> (<span class="fu">min</span>(logDur)) <span class="sc">|&gt;</span></span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>        <span class="fu">round</span>(<span class="dv">2</span>), <span class="at">log_dur_max =</span> (<span class="fu">max</span>(logDur)) <span class="sc">|&gt;</span></span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>        <span class="fu">round</span>(<span class="dv">2</span>))</span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a>logDurSummaryTypically</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 3 × 5
+  Position  log_dur_mean log_dur_sd log_dur_min log_dur_max
+  &lt;fct&gt;            &lt;dbl&gt;      &lt;dbl&gt;       &lt;dbl&gt;       &lt;dbl&gt;
+1 beginning         1.82       0.26        1.27        2.4 
+2 middle            1.79       0.29        1.06        2.44
+3 end               2.01       0.26        1.39        2.49</code></pre>
+</div>
+</div>
+<p>Then, the species-typical group.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>logDurSummaryExperimentally <span class="ot">&lt;-</span> zebra_finch_experimentally_tutored <span class="sc">|&gt;</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>    <span class="fu">group_by</span>(Position) <span class="sc">|&gt;</span></span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>    <span class="fu">summarise</span>(<span class="at">log_dur_mean =</span> (<span class="fu">mean</span>(logDur)) <span class="sc">|&gt;</span></span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>        <span class="fu">round</span>(<span class="dv">2</span>), <span class="at">log_dur_sd =</span> (<span class="fu">sd</span>(logDur)) <span class="sc">|&gt;</span></span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>        <span class="fu">round</span>(<span class="dv">2</span>), <span class="at">log_dur_min =</span> (<span class="fu">min</span>(logDur)) <span class="sc">|&gt;</span></span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>        <span class="fu">round</span>(<span class="dv">2</span>), <span class="at">log_dur_max =</span> (<span class="fu">max</span>(logDur)) <span class="sc">|&gt;</span></span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a>        <span class="fu">round</span>(<span class="dv">2</span>))</span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a>logDurSummaryExperimentally</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 3 × 5
+  Position  log_dur_mean log_dur_sd log_dur_min log_dur_max
+  &lt;fct&gt;            &lt;dbl&gt;      &lt;dbl&gt;       &lt;dbl&gt;       &lt;dbl&gt;
+1 beginning         1.94       0.23        1.53        2.49
+2 middle            1.81       0.22        1.4         2.38
+3 end               2.09       0.27        1.65        2.63</code></pre>
+</div>
+</div>
+<p><a href="#fig-zebra-plot" class="quarto-xref">Figure&nbsp;1</a> is a jitter plot with violins, comparing each bird group’s syllable log duration across syllable position. Each grey dot represents an individual syllable within a bird’s motif.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>zebra_finch <span class="sc">|&gt;</span></span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>    <span class="fu">group_by</span>(Position) <span class="sc">|&gt;</span></span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>    <span class="fu">ggplot</span>(<span class="fu">aes</span>(Position, logDur, <span class="at">fill =</span> Group)) <span class="sc">+</span></span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_jitter</span>(<span class="at">alpha =</span> <span class="fl">0.08</span>, <span class="at">width =</span> <span class="fl">0.3</span>) <span class="sc">+</span> <span class="fu">facet_grid</span>(<span class="at">cols =</span> <span class="fu">vars</span>(Group)) <span class="sc">+</span></span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>    <span class="fu">scale_y_continuous</span>(<span class="at">limit =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">3</span>)) <span class="sc">+</span> <span class="fu">geom_violin</span>(<span class="at">alpha =</span> <span class="fl">0.6</span>,</span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">width =</span> <span class="fl">0.2</span>) <span class="sc">+</span> <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Syllable Position"</span>,</span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">"Syllable Duration (log; ms)"</span>) <span class="sc">+</span> <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"none"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div id="fig-zebra-plot" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-zebra-plot-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="submission_files/figure-html/fig-zebra-plot-1.png" class="img-fluid figure-img" width="672">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-zebra-plot-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: Violin and Jitter plot illustrating the distribution of syllable log duration across syllable positions and zebra finch groups.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>There is a certain degree of variability in duration in each motif syllable between birds in both groups.</p>
+<p>Most experimentally tutored birds have a minimum duration of 1.4-1.65 log ms while randomly tutored birds have a minimum of 1.06-1.27 log ms. The maximum log durations of randomly tutored birds lie around 2.40 while experimentally tutored birds max log durations are higher and more varied at around 2.38-2.63 log ms.</p>
+</section>
+</section>
+<section id="regression-modelling" class="level2" data-number="4">
+<h2 data-number="4" class="anchored" data-anchor-id="regression-modelling"><span class="header-section-number">4</span> Regression modelling</h2>
+<p>We will fit a Bayesian regression model with brms <span class="citation" data-cites="bürkner2017">(<a href="#ref-bürkner2017" role="doc-biblioref">Bürkner 2017</a>)</span> in R <span class="citation" data-cites="rcoreteam2026">(<a href="#ref-rcoreteam2026" role="doc-biblioref">R Core Team 2026</a>)</span>. The outcome is the logDur, modelled with a Gaussian family. Duration is only capable of taking positive non-zero values, so if we were working with the regular data, we would have chosen a log-normal distribution.</p>
+<p>We have chosen this model because the original data we are reanalyzing started with the logged duration values, the Gaussian was the better fit.</p>
+<p>As predictors, we include syllable position (beginning vs.&nbsp;middle vs.&nbsp;end) and Group (experimentally tutored vs.&nbsp;species typical), and an interaction between the two. Both predictors are categorical and coded using the default treatment contrasts with the reference level set to the beginning position and experimentally tutored group respectively.</p>
+<p>We fit the model with 4 chains and 2000 iterations per chain, of which half for warm-up. Here is the model mathematical formula:</p>
+<p><span class="math display">\[
+\begin{aligned}
+\text{logDur} &amp; \sim Gaussian(\mu_i, \sigma)\\
+\mu_i &amp; =  \beta_0\\
+&amp;+ \beta_1 \cdot group_{Typ}\\
+&amp;+ \beta_2 \cdot pos_{Mid}\\
+&amp;+ \beta_3 \cdot pos_{End}\\
+&amp;+ \beta_4 \cdot group_{Typ} \cdot pos_{Mid}\\
+&amp;+ \beta_5 \cdot group_{Typ} \cdot pos_{End}\\
+\end{aligned}
+\]</span></p>
+<ul>
+<li><span class="math inline">\(group_{Typ}\)</span> is 0 for the experimental group, 1 for the species-typical group.</li>
+<li><span class="math inline">\(pos_{Mid}\)</span> is 0 for beginning and ending, 1 for middle.</li>
+<li><span class="math inline">\(pos_{End}\)</span> is 0 for beginning and middle, 1 for ending.</li>
+</ul>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>zebra_finch_bm <span class="ot">&lt;-</span> <span class="fu">brm</span>(logDur <span class="sc">~</span> (Group <span class="sc">*</span> Position),</span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>    <span class="at">family =</span> gaussian, <span class="at">data =</span> zebra_finch, <span class="at">seed =</span> <span class="dv">2309</span>,</span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">cores =</span> <span class="dv">4</span>, <span class="at">file =</span> <span class="st">"data/cache/zebra_finch_bm"</span>)</span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(zebra_finch_bm)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code> Family: gaussian 
+  Links: mu = identity 
+Formula: logDur ~ (Group * Position) 
+   Data: zebra_finch (Number of observations: 467) 
+  Draws: 4 chains, each with iter = 2000; warmup = 1000; thin = 1;
+         total post-warmup draws = 4000
+
+Regression Coefficients:
+                            Estimate Est.Error l-95% CI u-95% CI Rhat Bulk_ESS
+Intercept                       1.94      0.04     1.87     2.02 1.00     2078
+Grouptypical                   -0.13      0.05    -0.23    -0.02 1.00     1950
+Positionmiddle                 -0.13      0.05    -0.22    -0.04 1.00     2108
+Positionend                     0.15      0.06     0.04     0.26 1.00     2203
+Grouptypical:Positionmiddle     0.10      0.06    -0.02     0.22 1.00     1960
+Grouptypical:Positionend        0.05      0.07    -0.09     0.19 1.00     2111
+                            Tail_ESS
+Intercept                       2457
+Grouptypical                    2610
+Positionmiddle                  2542
+Positionend                     2608
+Grouptypical:Positionmiddle     2363
+Grouptypical:Positionend        2826
+
+Further Distributional Parameters:
+      Estimate Est.Error l-95% CI u-95% CI Rhat Bulk_ESS Tail_ESS
+sigma     0.26      0.01     0.24     0.28 1.00     3635     2660
+
+Draws were sampled using sampling(NUTS). For each parameter, Bulk_ESS
+and Tail_ESS are effective sample size measures, and Rhat is the potential
+scale reduction factor on split chains (at convergence, Rhat = 1).</code></pre>
+</div>
+</div>
+<p>Looking at our summary, we find that all our basic diagnostics are passed: the model converged, R̂ values are equal to 1, and both the Bulk ESS and Tail ESS values are high enough that we can trust the model is well filled out.</p>
+<p>We continue to perform a couple more diagnostics to ensure that our analysis results will be robust enough. First, we perform a pp_check to see whether the posterior predictive distributions adequately adhere to the empirical distributions.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="fu">pp_check</span>(zebra_finch_bm, <span class="at">ndraws =</span> <span class="dv">15</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="submission_files/figure-html/pp_check-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>Satisfied that the graph is (relatively) similar, we go on to look at the MCMC trace plot, to ensure that the parameter space of each of our parameters has been adequately checked.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mcmc_trace</span>(zebra_finch_bm, <span class="at">regex_pars =</span> <span class="st">"^b_|sigma"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="submission_files/figure-html/mcmc_trace-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>These all look decent, especially considering the number of parameter spaces we’ve needed to explore, so now it’s time to go on to checking out the posterior draws our model has sampled.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>zebra_finch_bm_draws <span class="ot">&lt;-</span> <span class="fu">as_draws_df</span>(zebra_finch_bm)</span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>zebra_finch_bm_draws_long <span class="ot">&lt;-</span> zebra_finch_bm_draws <span class="sc">|&gt;</span></span>
+<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a>    <span class="fu">select</span>(b_Intercept<span class="sc">:</span><span class="st">`</span><span class="at">b_Grouptypical:Positionend</span><span class="st">`</span>) <span class="sc">|&gt;</span></span>
+<span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a>    <span class="fu">pivot_longer</span>(<span class="fu">everything</span>(), <span class="at">names_to =</span> <span class="st">"coef"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>In <a href="#fig-post-draws-coefficient" class="quarto-xref">Figure&nbsp;2</a> we’ll plot the following coefficients from the model:</p>
+<ul>
+<li><code>b_Intercept</code>: mean log duration for the beginning syllable of the experimental zebra finch group.</li>
+<li><code>b_Grouptypical</code>: difference between mean log durations for the beginning syllable of the experimental and the species-typical group.</li>
+<li><code>b_Positionmiddle</code>: difference between the mean log duration for the beginning syllable and the middle syllables.</li>
+<li><code>b_Positionend</code>: difference between the mean log duration for the beginning syllable and the end syllable.</li>
+<li><code>b_Grouptypical:Positionmiddle</code>: adjustment that shows the interaction of the main effect for the species-typical group and the middle position.</li>
+<li><code>b_Grouptypical:Positionend</code>: adjustment that shows the interaction of the main effect for the species-typical group and the end position.</li>
+</ul>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>zebra_finch_bm_draws_long <span class="sc">|&gt;</span></span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">coef =</span> <span class="fu">factor</span>(coef, <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"b_Intercept"</span>, <span class="st">"b_Grouptypical"</span>,</span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>        <span class="st">"b_Positionmiddle"</span>, <span class="st">"b_Positionend"</span>, <span class="st">"b_Grouptypical:Positionmiddle"</span>,</span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a>        <span class="st">"b_Grouptypical:Positionend"</span>))) <span class="sc">|&gt;</span></span>
+<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a>    <span class="fu">ggplot</span>(<span class="fu">aes</span>(value, coef)) <span class="sc">+</span> <span class="fu">stat_halfeye</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div id="fig-post-draws-coefficient" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-post-draws-coefficient-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="submission_files/figure-html/fig-post-draws-coefficient-1.png" class="img-fluid figure-img" width="672">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-post-draws-coefficient-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2: Plot of the density of posterior draws of model coefficients.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>Now, we’ll get summary measures for the posterior draws in <a href="#tbl-post-draws-summary-measures" class="quarto-xref">Table&nbsp;2</a>, including the mean, SD, 95% CrI and 80% CrI.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="fu">fixef</span>(zebra_finch_bm, <span class="at">probs =</span> <span class="fu">c</span>(<span class="fl">0.025</span>, <span class="fl">0.975</span>,</span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>    <span class="fl">0.1</span>, <span class="fl">0.9</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a>    <span class="fu">round</span>(<span class="dv">2</span>) <span class="sc">|&gt;</span></span>
+<span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a>    knitr<span class="sc">::</span><span class="fu">kable</span>(<span class="at">col.names =</span> <span class="fu">c</span>(<span class="st">"mean"</span>, <span class="st">"SD"</span>, <span class="st">"l-95%"</span>,</span>
+<span id="cb20-5"><a href="#cb20-5" aria-hidden="true" tabindex="-1"></a>        <span class="st">"u-95%"</span>, <span class="st">"l-80%"</span>, <span class="st">"u-80%"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="tbl-post-draws-summary-measures" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-post-draws-summary-measures-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;2: Summary measures of the posterior draws of regression coefficients from our regression model.
+</figcaption>
+<div aria-describedby="tbl-post-draws-summary-measures-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="cell caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: right;">mean</th>
+<th style="text-align: right;">SD</th>
+<th style="text-align: right;">l-95%</th>
+<th style="text-align: right;">u-95%</th>
+<th style="text-align: right;">l-80%</th>
+<th style="text-align: right;">u-80%</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Intercept</td>
+<td style="text-align: right;">1.94</td>
+<td style="text-align: right;">0.04</td>
+<td style="text-align: right;">1.87</td>
+<td style="text-align: right;">2.02</td>
+<td style="text-align: right;">1.89</td>
+<td style="text-align: right;">1.99</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Grouptypical</td>
+<td style="text-align: right;">-0.13</td>
+<td style="text-align: right;">0.05</td>
+<td style="text-align: right;">-0.23</td>
+<td style="text-align: right;">-0.02</td>
+<td style="text-align: right;">-0.19</td>
+<td style="text-align: right;">-0.06</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Positionmiddle</td>
+<td style="text-align: right;">-0.13</td>
+<td style="text-align: right;">0.05</td>
+<td style="text-align: right;">-0.22</td>
+<td style="text-align: right;">-0.04</td>
+<td style="text-align: right;">-0.19</td>
+<td style="text-align: right;">-0.07</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Positionend</td>
+<td style="text-align: right;">0.15</td>
+<td style="text-align: right;">0.06</td>
+<td style="text-align: right;">0.04</td>
+<td style="text-align: right;">0.26</td>
+<td style="text-align: right;">0.08</td>
+<td style="text-align: right;">0.22</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Grouptypical:Positionmiddle</td>
+<td style="text-align: right;">0.10</td>
+<td style="text-align: right;">0.06</td>
+<td style="text-align: right;">-0.02</td>
+<td style="text-align: right;">0.22</td>
+<td style="text-align: right;">0.02</td>
+<td style="text-align: right;">0.18</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Grouptypical:Positionend</td>
+<td style="text-align: right;">0.05</td>
+<td style="text-align: right;">0.07</td>
+<td style="text-align: right;">-0.09</td>
+<td style="text-align: right;">0.19</td>
+<td style="text-align: right;">-0.04</td>
+<td style="text-align: right;">0.15</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p>Now that we’ve got our coefficients, we can calculate the expected values of logDur. This is putting our earlier formula into practice.</p>
+<p>We made an additional column, typical_middle_end, in order to get an additional interaction between the middle and end syllables later in Table 5. We subtracted b_Grouptypical:Positionend from b_Grouptypical:Positionmiddle, which corresponds to subtracting the middle from the end per each bird group and then dealing with the remaining interaction coefficients.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>zebra_finch_bm_draws <span class="ot">&lt;-</span> zebra_finch_bm_draws <span class="sc">|&gt;</span></span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">experimental_beginning =</span> b_Intercept,</span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>        <span class="at">typical_beginning =</span> b_Intercept <span class="sc">+</span> b_Grouptypical,</span>
+<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a>        <span class="at">experimental_middle =</span> b_Intercept <span class="sc">+</span> b_Positionmiddle,</span>
+<span id="cb21-5"><a href="#cb21-5" aria-hidden="true" tabindex="-1"></a>        <span class="at">experimental_end =</span> b_Intercept <span class="sc">+</span> b_Positionend,</span>
+<span id="cb21-6"><a href="#cb21-6" aria-hidden="true" tabindex="-1"></a>        <span class="at">typical_middle =</span> b_Intercept <span class="sc">+</span> b_Positionmiddle <span class="sc">+</span></span>
+<span id="cb21-7"><a href="#cb21-7" aria-hidden="true" tabindex="-1"></a>            b_Grouptypical <span class="sc">+</span> <span class="st">`</span><span class="at">b_Grouptypical:Positionmiddle</span><span class="st">`</span>,</span>
+<span id="cb21-8"><a href="#cb21-8" aria-hidden="true" tabindex="-1"></a>        <span class="at">typical_end =</span> b_Intercept <span class="sc">+</span> b_Positionend <span class="sc">+</span></span>
+<span id="cb21-9"><a href="#cb21-9" aria-hidden="true" tabindex="-1"></a>            b_Grouptypical <span class="sc">+</span> <span class="st">`</span><span class="at">b_Grouptypical:Positionend</span><span class="st">`</span>,</span>
+<span id="cb21-10"><a href="#cb21-10" aria-hidden="true" tabindex="-1"></a>        <span class="at">typical_middle_end =</span> <span class="st">`</span><span class="at">b_Grouptypical:Positionend</span><span class="st">`</span> <span class="sc">-</span></span>
+<span id="cb21-11"><a href="#cb21-11" aria-hidden="true" tabindex="-1"></a>            <span class="st">`</span><span class="at">b_Grouptypical:Positionmiddle</span><span class="st">`</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Before we plot them, we need to pivot the table to its longer form. We also want to make sure that the new table reflects both categorical predictors, breaking the zebra finch group and the syllable position into separate columns.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a>zebra_finch_bm_epred <span class="ot">&lt;-</span> zebra_finch_bm_draws <span class="sc">|&gt;</span></span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>    <span class="fu">select</span>(experimental_beginning<span class="sc">:</span>typical_end) <span class="sc">|&gt;</span></span>
+<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a>    <span class="fu">pivot_longer</span>(<span class="fu">everything</span>(), <span class="at">names_to =</span> <span class="st">"cond"</span>,</span>
+<span id="cb22-4"><a href="#cb22-4" aria-hidden="true" tabindex="-1"></a>        <span class="at">values_to =</span> <span class="st">"epred"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb22-5"><a href="#cb22-5" aria-hidden="true" tabindex="-1"></a>    <span class="fu">separate</span>(cond, <span class="fu">c</span>(<span class="st">"group"</span>, <span class="st">"position"</span>))</span>
+<span id="cb22-6"><a href="#cb22-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb22-7"><a href="#cb22-7" aria-hidden="true" tabindex="-1"></a>zebra_finch_bm_epred <span class="ot">&lt;-</span> zebra_finch_bm_epred <span class="sc">|&gt;</span></span>
+<span id="cb22-8"><a href="#cb22-8" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">position =</span> <span class="fu">factor</span>(position, <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"beginning"</span>,</span>
+<span id="cb22-9"><a href="#cb22-9" aria-hidden="true" tabindex="-1"></a>        <span class="st">"middle"</span>, <span class="st">"end"</span>)))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Finally, we can plot the expected values in <a href="#fig-expected-values" class="quarto-xref">Figure&nbsp;3</a>.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>zebra_finch_bm_epred <span class="sc">|&gt;</span></span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>    <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">y =</span> epred, group)) <span class="sc">+</span> <span class="fu">stat_interval</span>(<span class="at">.width =</span> <span class="fu">c</span>(<span class="fl">0.6</span>,</span>
+<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a>    <span class="fl">0.8</span>, <span class="fl">0.95</span>)) <span class="sc">+</span> <span class="fu">scale_color_brewer</span>(<span class="at">palette =</span> <span class="st">"BuPu"</span>) <span class="sc">+</span></span>
+<span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a>    <span class="fu">facet_grid</span>(<span class="at">cols =</span> <span class="fu">vars</span>(position))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div id="fig-expected-values" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-expected-values-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="submission_files/figure-html/fig-expected-values-1.png" class="img-fluid figure-img" width="672">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-expected-values-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;3: Plot of expected values of log Duration for both the experimental and typical groups, broken down by position.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>At first glance, we can notice that the logDur does seem to shift syllable to syllable, and there are similarities between the two groups we’re looking at. That said, let’s get a table of the mean, standard deviations and 95% credible intervals for the expected values.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a>zebra_finch_bm_epred <span class="sc">|&gt;</span></span>
+<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a>    <span class="fu">group_by</span>(group, position) <span class="sc">|&gt;</span></span>
+<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a>    <span class="fu">summarise</span>(<span class="at">mean =</span> <span class="fu">mean</span>(epred), <span class="at">SD =</span> <span class="fu">sd</span>(epred),</span>
+<span id="cb24-4"><a href="#cb24-4" aria-hidden="true" tabindex="-1"></a>        <span class="st">`</span><span class="at">95%</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">paste0</span>(<span class="st">"["</span>, <span class="fu">paste</span>(<span class="fu">quantile2</span>(epred,</span>
+<span id="cb24-5"><a href="#cb24-5" aria-hidden="true" tabindex="-1"></a>            <span class="fu">c</span>(<span class="fl">0.025</span>, <span class="fl">0.975</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb24-6"><a href="#cb24-6" aria-hidden="true" tabindex="-1"></a>            <span class="fu">round</span>(<span class="dv">2</span>), <span class="at">collapse =</span> <span class="st">", "</span>), <span class="st">"]"</span>),</span>
+<span id="cb24-7"><a href="#cb24-7" aria-hidden="true" tabindex="-1"></a>        <span class="st">`</span><span class="at">60%</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">paste0</span>(<span class="st">"["</span>, <span class="fu">paste</span>(<span class="fu">quantile2</span>(epred,</span>
+<span id="cb24-8"><a href="#cb24-8" aria-hidden="true" tabindex="-1"></a>            <span class="fu">c</span>(<span class="fl">0.2</span>, <span class="fl">0.8</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb24-9"><a href="#cb24-9" aria-hidden="true" tabindex="-1"></a>            <span class="fu">round</span>(<span class="dv">2</span>), <span class="at">collapse =</span> <span class="st">", "</span>), <span class="st">"]"</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb24-10"><a href="#cb24-10" aria-hidden="true" tabindex="-1"></a>    knitr<span class="sc">::</span><span class="fu">kable</span>(<span class="at">digits =</span> <span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="tbl-expected-values" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-expected-values-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;3: The mean, standard deviation, and 95% critical interval of the expected values of logDur, by zebra finch group and syllable position.
+</figcaption>
+<div aria-describedby="tbl-expected-values-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="cell caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: left;">group</th>
+<th style="text-align: left;">position</th>
+<th style="text-align: right;">mean</th>
+<th style="text-align: right;">SD</th>
+<th style="text-align: left;">95%</th>
+<th style="text-align: left;">60%</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">experimental</td>
+<td style="text-align: left;">beginning</td>
+<td style="text-align: right;">1.94</td>
+<td style="text-align: right;">0.04</td>
+<td style="text-align: left;">[1.87, 2.02]</td>
+<td style="text-align: left;">[1.91, 1.98]</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">experimental</td>
+<td style="text-align: left;">middle</td>
+<td style="text-align: right;">1.81</td>
+<td style="text-align: right;">0.02</td>
+<td style="text-align: left;">[1.77, 1.86]</td>
+<td style="text-align: left;">[1.79, 1.83]</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">experimental</td>
+<td style="text-align: left;">end</td>
+<td style="text-align: right;">2.09</td>
+<td style="text-align: right;">0.04</td>
+<td style="text-align: left;">[2.01, 2.17]</td>
+<td style="text-align: left;">[2.06, 2.12]</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">typical</td>
+<td style="text-align: left;">beginning</td>
+<td style="text-align: right;">1.82</td>
+<td style="text-align: right;">0.03</td>
+<td style="text-align: left;">[1.75, 1.88]</td>
+<td style="text-align: left;">[1.79, 1.84]</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">typical</td>
+<td style="text-align: left;">middle</td>
+<td style="text-align: right;">1.79</td>
+<td style="text-align: right;">0.02</td>
+<td style="text-align: left;">[1.74, 1.83]</td>
+<td style="text-align: left;">[1.77, 1.8]</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">typical</td>
+<td style="text-align: left;">end</td>
+<td style="text-align: right;">2.01</td>
+<td style="text-align: right;">0.03</td>
+<td style="text-align: left;">[1.95, 2.08]</td>
+<td style="text-align: left;">[1.99, 2.04]</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p>This is a useful start, but we can also quantify the difference between each group, starting with the experimental group to address H1. Because we have multiple comparisons, we’ll calculate the differences for each and combine them all into a single tibble.</p>
+<p>We’ll look at the expected values (mean, sd, and 95% CrI) comparisons between beginning and middle, beginning and end, and end and middle syllable logDur.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a>beg_mid_exp_summary <span class="ot">&lt;-</span> zebra_finch_bm_draws <span class="sc">|&gt;</span></span>
+<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">beg_mid_exp =</span> experimental_middle <span class="sc">-</span></span>
+<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a>        experimental_beginning) <span class="sc">|&gt;</span></span>
+<span id="cb25-4"><a href="#cb25-4" aria-hidden="true" tabindex="-1"></a>    <span class="fu">summarise</span>(<span class="at">mean_diff =</span> <span class="fu">mean</span>(beg_mid_exp), <span class="at">sd_diff =</span> <span class="fu">sd</span>(beg_mid_exp),</span>
+<span id="cb25-5"><a href="#cb25-5" aria-hidden="true" tabindex="-1"></a>        <span class="at">lo_diff =</span> <span class="fu">quantile2</span>(beg_mid_exp, <span class="at">probs =</span> <span class="fl">0.025</span>),</span>
+<span id="cb25-6"><a href="#cb25-6" aria-hidden="true" tabindex="-1"></a>        <span class="at">hi_diff =</span> <span class="fu">quantile2</span>(beg_mid_exp, <span class="at">probs =</span> <span class="fl">0.975</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb25-7"><a href="#cb25-7" aria-hidden="true" tabindex="-1"></a>    <span class="fu">round</span>(<span class="dv">2</span>)</span>
+<span id="cb25-8"><a href="#cb25-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-9"><a href="#cb25-9" aria-hidden="true" tabindex="-1"></a>beg_end_exp_summary <span class="ot">&lt;-</span> zebra_finch_bm_draws <span class="sc">|&gt;</span></span>
+<span id="cb25-10"><a href="#cb25-10" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">beg_end_exp =</span> experimental_end <span class="sc">-</span> experimental_beginning) <span class="sc">|&gt;</span></span>
+<span id="cb25-11"><a href="#cb25-11" aria-hidden="true" tabindex="-1"></a>    <span class="fu">summarise</span>(<span class="at">mean_diff =</span> <span class="fu">mean</span>(beg_end_exp), <span class="at">sd_diff =</span> <span class="fu">sd</span>(beg_end_exp),</span>
+<span id="cb25-12"><a href="#cb25-12" aria-hidden="true" tabindex="-1"></a>        <span class="at">lo_diff =</span> <span class="fu">quantile2</span>(beg_end_exp, <span class="at">probs =</span> <span class="fl">0.025</span>),</span>
+<span id="cb25-13"><a href="#cb25-13" aria-hidden="true" tabindex="-1"></a>        <span class="at">hi_diff =</span> <span class="fu">quantile2</span>(beg_end_exp, <span class="at">probs =</span> <span class="fl">0.975</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb25-14"><a href="#cb25-14" aria-hidden="true" tabindex="-1"></a>    <span class="fu">round</span>(<span class="dv">2</span>)</span>
+<span id="cb25-15"><a href="#cb25-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-16"><a href="#cb25-16" aria-hidden="true" tabindex="-1"></a>mid_end_exp_summary <span class="ot">&lt;-</span> zebra_finch_bm_draws <span class="sc">|&gt;</span></span>
+<span id="cb25-17"><a href="#cb25-17" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">mid_end_exp =</span> experimental_end <span class="sc">-</span> experimental_middle) <span class="sc">|&gt;</span></span>
+<span id="cb25-18"><a href="#cb25-18" aria-hidden="true" tabindex="-1"></a>    <span class="fu">summarise</span>(<span class="at">mean_diff =</span> <span class="fu">mean</span>(mid_end_exp), <span class="at">sd_diff =</span> <span class="fu">sd</span>(mid_end_exp),</span>
+<span id="cb25-19"><a href="#cb25-19" aria-hidden="true" tabindex="-1"></a>        <span class="at">lo_diff =</span> <span class="fu">quantile2</span>(mid_end_exp, <span class="at">probs =</span> <span class="fl">0.025</span>),</span>
+<span id="cb25-20"><a href="#cb25-20" aria-hidden="true" tabindex="-1"></a>        <span class="at">hi_diff =</span> <span class="fu">quantile2</span>(mid_end_exp, <span class="at">probs =</span> <span class="fl">0.975</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb25-21"><a href="#cb25-21" aria-hidden="true" tabindex="-1"></a>    <span class="fu">round</span>(<span class="dv">2</span>)</span>
+<span id="cb25-22"><a href="#cb25-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-23"><a href="#cb25-23" aria-hidden="true" tabindex="-1"></a>exp_diff_summary <span class="ot">&lt;-</span> <span class="fu">bind_rows</span>(beg_mid_exp_summary,</span>
+<span id="cb25-24"><a href="#cb25-24" aria-hidden="true" tabindex="-1"></a>    beg_end_exp_summary, mid_end_exp_summary)</span>
+<span id="cb25-25"><a href="#cb25-25" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-26"><a href="#cb25-26" aria-hidden="true" tabindex="-1"></a>row_names <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">row.names =</span> <span class="fu">c</span>(<span class="st">"beg_mid_exp"</span>,</span>
+<span id="cb25-27"><a href="#cb25-27" aria-hidden="true" tabindex="-1"></a>    <span class="st">"beg_end_exp"</span>, <span class="st">"mid_end_exp"</span>))</span>
+<span id="cb25-28"><a href="#cb25-28" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-29"><a href="#cb25-29" aria-hidden="true" tabindex="-1"></a>exp_diff_summary <span class="ot">&lt;-</span> <span class="fu">cbind</span>(<span class="at">difference =</span> <span class="fu">rownames</span>(row_names),</span>
+<span id="cb25-30"><a href="#cb25-30" aria-hidden="true" tabindex="-1"></a>    exp_diff_summary)</span>
+<span id="cb25-31"><a href="#cb25-31" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-32"><a href="#cb25-32" aria-hidden="true" tabindex="-1"></a>exp_diff_summary <span class="sc">|&gt;</span></span>
+<span id="cb25-33"><a href="#cb25-33" aria-hidden="true" tabindex="-1"></a>    knitr<span class="sc">::</span><span class="fu">kable</span>(<span class="at">digits =</span> <span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="tbl-pos-diff-experimental" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-pos-diff-experimental-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;4: Summary measures for the differences in position for the experimental zebra finch group.
+</figcaption>
+<div aria-describedby="tbl-pos-diff-experimental-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="cell caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: left;">difference</th>
+<th style="text-align: right;">mean_diff</th>
+<th style="text-align: right;">sd_diff</th>
+<th style="text-align: right;">lo_diff</th>
+<th style="text-align: right;">hi_diff</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">beg_mid_exp</td>
+<td style="text-align: right;">-0.13</td>
+<td style="text-align: right;">0.05</td>
+<td style="text-align: right;">-0.22</td>
+<td style="text-align: right;">-0.04</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">beg_end_exp</td>
+<td style="text-align: right;">0.15</td>
+<td style="text-align: right;">0.06</td>
+<td style="text-align: right;">0.04</td>
+<td style="text-align: right;">0.26</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">mid_end_exp</td>
+<td style="text-align: right;">0.28</td>
+<td style="text-align: right;">0.05</td>
+<td style="text-align: right;">0.19</td>
+<td style="text-align: right;">0.37</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p>At 95% confidence, motif-initial syllables are between 0.22 and 0.04 logged milliseconds (log ms) longer than middle, and between 0.04 and 0.25 log ms shorter than motif-final. The data is summarised in <a href="#tbl-pos-diff-experimental" class="quarto-xref">Table&nbsp;4</a>. To compare our two groups, let’s first take a look at a direct comparison of them, showing the difference in each position.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a>beg_mid_typ_summary <span class="ot">&lt;-</span> zebra_finch_bm_draws <span class="sc">|&gt;</span></span>
+<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">beg_mid_typ =</span> typical_middle <span class="sc">-</span> typical_beginning) <span class="sc">|&gt;</span></span>
+<span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a>    <span class="fu">summarise</span>(<span class="at">mean_diff =</span> <span class="fu">mean</span>(beg_mid_typ), <span class="at">sd_diff =</span> <span class="fu">sd</span>(beg_mid_typ),</span>
+<span id="cb26-4"><a href="#cb26-4" aria-hidden="true" tabindex="-1"></a>        <span class="at">lo_diff =</span> <span class="fu">quantile2</span>(beg_mid_typ, <span class="at">probs =</span> <span class="fl">0.025</span>),</span>
+<span id="cb26-5"><a href="#cb26-5" aria-hidden="true" tabindex="-1"></a>        <span class="at">hi_diff =</span> <span class="fu">quantile2</span>(beg_mid_typ, <span class="at">probs =</span> <span class="fl">0.975</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb26-6"><a href="#cb26-6" aria-hidden="true" tabindex="-1"></a>    <span class="fu">round</span>(<span class="dv">2</span>)</span>
+<span id="cb26-7"><a href="#cb26-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-8"><a href="#cb26-8" aria-hidden="true" tabindex="-1"></a>beg_end_typ_summary <span class="ot">&lt;-</span> zebra_finch_bm_draws <span class="sc">|&gt;</span></span>
+<span id="cb26-9"><a href="#cb26-9" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">beg_end_typ =</span> typical_end <span class="sc">-</span> typical_beginning) <span class="sc">|&gt;</span></span>
+<span id="cb26-10"><a href="#cb26-10" aria-hidden="true" tabindex="-1"></a>    <span class="fu">summarise</span>(<span class="at">mean_diff =</span> <span class="fu">mean</span>(beg_end_typ), <span class="at">sd_diff =</span> <span class="fu">sd</span>(beg_end_typ),</span>
+<span id="cb26-11"><a href="#cb26-11" aria-hidden="true" tabindex="-1"></a>        <span class="at">lo_diff =</span> <span class="fu">quantile2</span>(beg_end_typ, <span class="at">probs =</span> <span class="fl">0.025</span>),</span>
+<span id="cb26-12"><a href="#cb26-12" aria-hidden="true" tabindex="-1"></a>        <span class="at">hi_diff =</span> <span class="fu">quantile2</span>(beg_end_typ, <span class="at">probs =</span> <span class="fl">0.975</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb26-13"><a href="#cb26-13" aria-hidden="true" tabindex="-1"></a>    <span class="fu">round</span>(<span class="dv">2</span>)</span>
+<span id="cb26-14"><a href="#cb26-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-15"><a href="#cb26-15" aria-hidden="true" tabindex="-1"></a>mid_end_typ_summary <span class="ot">&lt;-</span> zebra_finch_bm_draws <span class="sc">|&gt;</span></span>
+<span id="cb26-16"><a href="#cb26-16" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">mid_end_typ =</span> typical_end <span class="sc">-</span> typical_middle) <span class="sc">|&gt;</span></span>
+<span id="cb26-17"><a href="#cb26-17" aria-hidden="true" tabindex="-1"></a>    <span class="fu">summarise</span>(<span class="at">mean_diff =</span> <span class="fu">mean</span>(mid_end_typ), <span class="at">sd_diff =</span> <span class="fu">sd</span>(mid_end_typ),</span>
+<span id="cb26-18"><a href="#cb26-18" aria-hidden="true" tabindex="-1"></a>        <span class="at">lo_diff =</span> <span class="fu">quantile2</span>(mid_end_typ, <span class="at">probs =</span> <span class="fl">0.025</span>),</span>
+<span id="cb26-19"><a href="#cb26-19" aria-hidden="true" tabindex="-1"></a>        <span class="at">hi_diff =</span> <span class="fu">quantile2</span>(mid_end_typ, <span class="at">probs =</span> <span class="fl">0.975</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb26-20"><a href="#cb26-20" aria-hidden="true" tabindex="-1"></a>    <span class="fu">round</span>(<span class="dv">2</span>)</span>
+<span id="cb26-21"><a href="#cb26-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-22"><a href="#cb26-22" aria-hidden="true" tabindex="-1"></a>typ_diff_summary <span class="ot">&lt;-</span> <span class="fu">bind_rows</span>(beg_mid_typ_summary,</span>
+<span id="cb26-23"><a href="#cb26-23" aria-hidden="true" tabindex="-1"></a>    beg_end_typ_summary, mid_end_typ_summary)</span>
+<span id="cb26-24"><a href="#cb26-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-25"><a href="#cb26-25" aria-hidden="true" tabindex="-1"></a>row_names_typ <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">row.names =</span> <span class="fu">c</span>(<span class="st">"beg_mid_typ"</span>,</span>
+<span id="cb26-26"><a href="#cb26-26" aria-hidden="true" tabindex="-1"></a>    <span class="st">"beg_end_typ"</span>, <span class="st">"mid_end_typ"</span>))</span>
+<span id="cb26-27"><a href="#cb26-27" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-28"><a href="#cb26-28" aria-hidden="true" tabindex="-1"></a>typ_diff_summary <span class="ot">&lt;-</span> <span class="fu">cbind</span>(<span class="at">difference =</span> <span class="fu">rownames</span>(row_names_typ),</span>
+<span id="cb26-29"><a href="#cb26-29" aria-hidden="true" tabindex="-1"></a>    typ_diff_summary)</span>
+<span id="cb26-30"><a href="#cb26-30" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-31"><a href="#cb26-31" aria-hidden="true" tabindex="-1"></a>typ_diff_summary <span class="sc">|&gt;</span></span>
+<span id="cb26-32"><a href="#cb26-32" aria-hidden="true" tabindex="-1"></a>    knitr<span class="sc">::</span><span class="fu">kable</span>(<span class="at">digits =</span> <span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="tbl-pos-diff-typical" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-pos-diff-typical-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;5: Summary measures for the differences in position for the species-typical zebra finch group.
+</figcaption>
+<div aria-describedby="tbl-pos-diff-typical-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="cell caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: left;">difference</th>
+<th style="text-align: right;">mean_diff</th>
+<th style="text-align: right;">sd_diff</th>
+<th style="text-align: right;">lo_diff</th>
+<th style="text-align: right;">hi_diff</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">beg_mid_typ</td>
+<td style="text-align: right;">-0.03</td>
+<td style="text-align: right;">0.04</td>
+<td style="text-align: right;">-0.11</td>
+<td style="text-align: right;">0.05</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">beg_end_typ</td>
+<td style="text-align: right;">0.20</td>
+<td style="text-align: right;">0.05</td>
+<td style="text-align: right;">0.11</td>
+<td style="text-align: right;">0.29</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">mid_end_typ</td>
+<td style="text-align: right;">0.23</td>
+<td style="text-align: right;">0.04</td>
+<td style="text-align: right;">0.15</td>
+<td style="text-align: right;">0.31</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p>As we can see, birds tutored on species-typical song behaved slightly differently.</p>
+<p>Specifically, at 95% confidence, the difference in duration from beginning to middle syllables is between -0.11 and +0.05 log ms. Though there appears to be a tendency towards shorter middle than initial syllables, we cannot endorse this finding with certainty (cf.&nbsp;experimentally tutored birds, whose 97.5th percentile difference for this value — the smallest calculated — was -0.04 log ms). It’s worth noting that <span class="citation" data-cites="james-sakata2017">James and Sakata (<a href="#ref-james-sakata2017" role="doc-biblioref">2017</a>)</span> didn’t try to make a direct comparison of the two bird groups — it was more a question on whether the two showed the same tendencies — but we will check to see if there is any statistical similarity.</p>
+<p>First, we can look at the difference between groups in logged duration simply by position. As <a href="#tbl-diff-pos" class="quarto-xref">Table&nbsp;6</a> shows, experimentally tutored finches tend towards longer syllables than species-typical ones.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a>beg_diff_summary <span class="ot">&lt;-</span> zebra_finch_bm_draws <span class="sc">|&gt;</span></span>
+<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">beg_diff =</span> typical_beginning <span class="sc">-</span> experimental_beginning</span>
+<span id="cb27-4"><a href="#cb27-4" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb27-5"><a href="#cb27-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(</span>
+<span id="cb27-6"><a href="#cb27-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">mean_diff =</span> <span class="fu">mean</span>(beg_diff), <span class="at">sd_diff =</span> <span class="fu">sd</span>(beg_diff),</span>
+<span id="cb27-7"><a href="#cb27-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">lo_diff =</span> <span class="fu">quantile2</span>(beg_diff, <span class="at">probs =</span> <span class="fl">0.025</span>),</span>
+<span id="cb27-8"><a href="#cb27-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">hi_diff =</span> <span class="fu">quantile2</span>(beg_diff, <span class="at">probs =</span> <span class="fl">0.975</span>)</span>
+<span id="cb27-9"><a href="#cb27-9" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span>  <span class="fu">round</span>(<span class="dv">2</span>)</span>
+<span id="cb27-10"><a href="#cb27-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-11"><a href="#cb27-11" aria-hidden="true" tabindex="-1"></a>mid_diff_summary <span class="ot">&lt;-</span> zebra_finch_bm_draws <span class="sc">|&gt;</span></span>
+<span id="cb27-12"><a href="#cb27-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb27-13"><a href="#cb27-13" aria-hidden="true" tabindex="-1"></a>    <span class="at">mid_diff =</span> typical_middle <span class="sc">-</span> experimental_middle</span>
+<span id="cb27-14"><a href="#cb27-14" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb27-15"><a href="#cb27-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(</span>
+<span id="cb27-16"><a href="#cb27-16" aria-hidden="true" tabindex="-1"></a>    <span class="at">mean_diff =</span> <span class="fu">mean</span>(mid_diff), <span class="at">sd_diff =</span> <span class="fu">sd</span>(mid_diff),</span>
+<span id="cb27-17"><a href="#cb27-17" aria-hidden="true" tabindex="-1"></a>    <span class="at">lo_diff =</span> <span class="fu">quantile2</span>(mid_diff, <span class="at">probs =</span> <span class="fl">0.025</span>),</span>
+<span id="cb27-18"><a href="#cb27-18" aria-hidden="true" tabindex="-1"></a>    <span class="at">hi_diff =</span> <span class="fu">quantile2</span>(mid_diff, <span class="at">probs =</span> <span class="fl">0.975</span>)</span>
+<span id="cb27-19"><a href="#cb27-19" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span>  <span class="fu">round</span>(<span class="dv">2</span>)</span>
+<span id="cb27-20"><a href="#cb27-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-21"><a href="#cb27-21" aria-hidden="true" tabindex="-1"></a>end_diff_summary <span class="ot">&lt;-</span> zebra_finch_bm_draws <span class="sc">|&gt;</span></span>
+<span id="cb27-22"><a href="#cb27-22" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb27-23"><a href="#cb27-23" aria-hidden="true" tabindex="-1"></a>    <span class="at">end_diff =</span> typical_end <span class="sc">-</span> experimental_end</span>
+<span id="cb27-24"><a href="#cb27-24" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb27-25"><a href="#cb27-25" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(</span>
+<span id="cb27-26"><a href="#cb27-26" aria-hidden="true" tabindex="-1"></a>    <span class="at">mean_diff =</span> <span class="fu">mean</span>(end_diff), <span class="at">sd_diff =</span> <span class="fu">sd</span>(end_diff),</span>
+<span id="cb27-27"><a href="#cb27-27" aria-hidden="true" tabindex="-1"></a>    <span class="at">lo_diff =</span> <span class="fu">quantile2</span>(end_diff, <span class="at">probs =</span> <span class="fl">0.025</span>),</span>
+<span id="cb27-28"><a href="#cb27-28" aria-hidden="true" tabindex="-1"></a>    <span class="at">hi_diff =</span> <span class="fu">quantile2</span>(end_diff, <span class="at">probs =</span> <span class="fl">0.975</span>)</span>
+<span id="cb27-29"><a href="#cb27-29" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span>  <span class="fu">round</span>(<span class="dv">2</span>)</span>
+<span id="cb27-30"><a href="#cb27-30" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-31"><a href="#cb27-31" aria-hidden="true" tabindex="-1"></a>diff_summary <span class="ot">&lt;-</span> <span class="fu">bind_rows</span>(beg_diff_summary,mid_diff_summary,end_diff_summary)</span>
+<span id="cb27-32"><a href="#cb27-32" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-33"><a href="#cb27-33" aria-hidden="true" tabindex="-1"></a>row_names_diff <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">row.names =</span> <span class="fu">c</span>(<span class="st">"beg_diff"</span>, <span class="st">"mid_diff"</span>, <span class="st">"end_diff"</span>))</span>
+<span id="cb27-34"><a href="#cb27-34" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-35"><a href="#cb27-35" aria-hidden="true" tabindex="-1"></a>diff_summary <span class="ot">&lt;-</span> <span class="fu">cbind</span>(<span class="at">difference =</span> <span class="fu">rownames</span>(row_names_diff), diff_summary)</span>
+<span id="cb27-36"><a href="#cb27-36" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-37"><a href="#cb27-37" aria-hidden="true" tabindex="-1"></a>diff_summary<span class="sc">|&gt;</span> knitr<span class="sc">::</span><span class="fu">kable</span>(<span class="at">digits =</span> <span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="tbl-diff-pos" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-diff-pos-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;6: The differences between groups in logDur by position
+</figcaption>
+<div aria-describedby="tbl-diff-pos-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="cell caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: left;">difference</th>
+<th style="text-align: right;">mean_diff</th>
+<th style="text-align: right;">sd_diff</th>
+<th style="text-align: right;">lo_diff</th>
+<th style="text-align: right;">hi_diff</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">beg_diff</td>
+<td style="text-align: right;">-0.13</td>
+<td style="text-align: right;">0.05</td>
+<td style="text-align: right;">-0.23</td>
+<td style="text-align: right;">-0.02</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">mid_diff</td>
+<td style="text-align: right;">-0.03</td>
+<td style="text-align: right;">0.03</td>
+<td style="text-align: right;">-0.09</td>
+<td style="text-align: right;">0.04</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">end_diff</td>
+<td style="text-align: right;">-0.08</td>
+<td style="text-align: right;">0.05</td>
+<td style="text-align: right;">-0.17</td>
+<td style="text-align: right;">0.02</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p>This direct comparison, however, would assume that these two bird populations are starting from the same baseline. It’s possible that while the birds don’t start at the same logDur, the relationships between the two groups from one syllable to the next correspond.</p>
+<p>To understand that, we can look at <span class="math inline">\(\beta_4\)</span> and <span class="math inline">\(\beta_5\)</span> to see whether the two groups have similar biases in <a href="#tbl-interaction-coefficients" class="quarto-xref">Table&nbsp;7</a>. To get the third interaction, we use the value calculated above that boils down to <span class="math inline">\(\beta_5\)</span> minus <span class="math inline">\(\beta_4\)</span>.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a>middle_typical_interaction <span class="ot">&lt;-</span> zebra_finch_bm_draws <span class="sc">|&gt;</span></span>
+<span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a>    <span class="fu">summarise</span>(<span class="at">mean =</span> <span class="fu">mean</span>(<span class="st">`</span><span class="at">b_Grouptypical:Positionmiddle</span><span class="st">`</span>) <span class="sc">|&gt;</span></span>
+<span id="cb28-3"><a href="#cb28-3" aria-hidden="true" tabindex="-1"></a>        <span class="fu">round</span>(<span class="dv">2</span>), <span class="at">sd =</span> <span class="fu">sd</span>(<span class="st">`</span><span class="at">b_Grouptypical:Positionmiddle</span><span class="st">`</span>) <span class="sc">|&gt;</span></span>
+<span id="cb28-4"><a href="#cb28-4" aria-hidden="true" tabindex="-1"></a>        <span class="fu">round</span>(<span class="dv">2</span>), <span class="at">low_95 =</span> <span class="fu">quantile2</span>(<span class="st">`</span><span class="at">b_Grouptypical:Positionmiddle</span><span class="st">`</span>,</span>
+<span id="cb28-5"><a href="#cb28-5" aria-hidden="true" tabindex="-1"></a>        <span class="fl">0.025</span>) <span class="sc">|&gt;</span></span>
+<span id="cb28-6"><a href="#cb28-6" aria-hidden="true" tabindex="-1"></a>        <span class="fu">round</span>(<span class="dv">2</span>), <span class="at">high_95 =</span> <span class="fu">quantile2</span>(<span class="st">`</span><span class="at">b_Grouptypical:Positionmiddle</span><span class="st">`</span>,</span>
+<span id="cb28-7"><a href="#cb28-7" aria-hidden="true" tabindex="-1"></a>        <span class="fl">0.975</span>) <span class="sc">|&gt;</span></span>
+<span id="cb28-8"><a href="#cb28-8" aria-hidden="true" tabindex="-1"></a>        <span class="fu">round</span>(<span class="dv">2</span>), <span class="at">low_60 =</span> <span class="fu">quantile2</span>(<span class="st">`</span><span class="at">b_Grouptypical:Positionmiddle</span><span class="st">`</span>,</span>
+<span id="cb28-9"><a href="#cb28-9" aria-hidden="true" tabindex="-1"></a>        <span class="fl">0.2</span>) <span class="sc">|&gt;</span></span>
+<span id="cb28-10"><a href="#cb28-10" aria-hidden="true" tabindex="-1"></a>        <span class="fu">round</span>(<span class="dv">2</span>), <span class="at">high_60 =</span> <span class="fu">quantile2</span>(<span class="st">`</span><span class="at">b_Grouptypical:Positionmiddle</span><span class="st">`</span>,</span>
+<span id="cb28-11"><a href="#cb28-11" aria-hidden="true" tabindex="-1"></a>        <span class="fl">0.8</span>) <span class="sc">|&gt;</span></span>
+<span id="cb28-12"><a href="#cb28-12" aria-hidden="true" tabindex="-1"></a>        <span class="fu">round</span>(<span class="dv">2</span>))</span>
+<span id="cb28-13"><a href="#cb28-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-14"><a href="#cb28-14" aria-hidden="true" tabindex="-1"></a>end_typical_interaction <span class="ot">&lt;-</span> zebra_finch_bm_draws <span class="sc">|&gt;</span></span>
+<span id="cb28-15"><a href="#cb28-15" aria-hidden="true" tabindex="-1"></a>    <span class="fu">summarise</span>(<span class="at">mean =</span> <span class="fu">mean</span>(<span class="st">`</span><span class="at">b_Grouptypical:Positionend</span><span class="st">`</span>) <span class="sc">|&gt;</span></span>
+<span id="cb28-16"><a href="#cb28-16" aria-hidden="true" tabindex="-1"></a>        <span class="fu">round</span>(<span class="dv">2</span>), <span class="at">sd =</span> <span class="fu">sd</span>(<span class="st">`</span><span class="at">b_Grouptypical:Positionend</span><span class="st">`</span>) <span class="sc">|&gt;</span></span>
+<span id="cb28-17"><a href="#cb28-17" aria-hidden="true" tabindex="-1"></a>        <span class="fu">round</span>(<span class="dv">2</span>), <span class="at">low_95 =</span> <span class="fu">quantile2</span>(<span class="st">`</span><span class="at">b_Grouptypical:Positionend</span><span class="st">`</span>,</span>
+<span id="cb28-18"><a href="#cb28-18" aria-hidden="true" tabindex="-1"></a>        <span class="fl">0.025</span>) <span class="sc">|&gt;</span></span>
+<span id="cb28-19"><a href="#cb28-19" aria-hidden="true" tabindex="-1"></a>        <span class="fu">round</span>(<span class="dv">2</span>), <span class="at">high_95 =</span> <span class="fu">quantile2</span>(<span class="st">`</span><span class="at">b_Grouptypical:Positionend</span><span class="st">`</span>,</span>
+<span id="cb28-20"><a href="#cb28-20" aria-hidden="true" tabindex="-1"></a>        <span class="fl">0.975</span>) <span class="sc">|&gt;</span></span>
+<span id="cb28-21"><a href="#cb28-21" aria-hidden="true" tabindex="-1"></a>        <span class="fu">round</span>(<span class="dv">2</span>), <span class="at">low_60 =</span> <span class="fu">quantile2</span>(<span class="st">`</span><span class="at">b_Grouptypical:Positionend</span><span class="st">`</span>,</span>
+<span id="cb28-22"><a href="#cb28-22" aria-hidden="true" tabindex="-1"></a>        <span class="fl">0.2</span>) <span class="sc">|&gt;</span></span>
+<span id="cb28-23"><a href="#cb28-23" aria-hidden="true" tabindex="-1"></a>        <span class="fu">round</span>(<span class="dv">2</span>), <span class="at">high_60 =</span> <span class="fu">quantile2</span>(<span class="st">`</span><span class="at">b_Grouptypical:Positionend</span><span class="st">`</span>,</span>
+<span id="cb28-24"><a href="#cb28-24" aria-hidden="true" tabindex="-1"></a>        <span class="fl">0.8</span>) <span class="sc">|&gt;</span></span>
+<span id="cb28-25"><a href="#cb28-25" aria-hidden="true" tabindex="-1"></a>        <span class="fu">round</span>(<span class="dv">2</span>))</span>
+<span id="cb28-26"><a href="#cb28-26" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-27"><a href="#cb28-27" aria-hidden="true" tabindex="-1"></a>middle_end_typical_interaction <span class="ot">&lt;-</span> zebra_finch_bm_draws <span class="sc">|&gt;</span></span>
+<span id="cb28-28"><a href="#cb28-28" aria-hidden="true" tabindex="-1"></a>    <span class="fu">summarise</span>(<span class="at">mean =</span> <span class="fu">mean</span>(typical_middle_end) <span class="sc">|&gt;</span></span>
+<span id="cb28-29"><a href="#cb28-29" aria-hidden="true" tabindex="-1"></a>        <span class="fu">round</span>(<span class="dv">2</span>), <span class="at">sd =</span> <span class="fu">sd</span>(typical_middle_end) <span class="sc">|&gt;</span></span>
+<span id="cb28-30"><a href="#cb28-30" aria-hidden="true" tabindex="-1"></a>        <span class="fu">round</span>(<span class="dv">2</span>), <span class="at">low_95 =</span> <span class="fu">quantile2</span>(typical_middle_end,</span>
+<span id="cb28-31"><a href="#cb28-31" aria-hidden="true" tabindex="-1"></a>        <span class="fl">0.025</span>) <span class="sc">|&gt;</span></span>
+<span id="cb28-32"><a href="#cb28-32" aria-hidden="true" tabindex="-1"></a>        <span class="fu">round</span>(<span class="dv">2</span>), <span class="at">high_95 =</span> <span class="fu">quantile2</span>(typical_middle_end,</span>
+<span id="cb28-33"><a href="#cb28-33" aria-hidden="true" tabindex="-1"></a>        <span class="fl">0.975</span>) <span class="sc">|&gt;</span></span>
+<span id="cb28-34"><a href="#cb28-34" aria-hidden="true" tabindex="-1"></a>        <span class="fu">round</span>(<span class="dv">2</span>), <span class="at">low_60 =</span> <span class="fu">quantile2</span>(typical_middle_end,</span>
+<span id="cb28-35"><a href="#cb28-35" aria-hidden="true" tabindex="-1"></a>        <span class="fl">0.2</span>) <span class="sc">|&gt;</span></span>
+<span id="cb28-36"><a href="#cb28-36" aria-hidden="true" tabindex="-1"></a>        <span class="fu">round</span>(<span class="dv">2</span>), <span class="at">high_60 =</span> <span class="fu">quantile2</span>(typical_middle_end,</span>
+<span id="cb28-37"><a href="#cb28-37" aria-hidden="true" tabindex="-1"></a>        <span class="fl">0.8</span>) <span class="sc">|&gt;</span></span>
+<span id="cb28-38"><a href="#cb28-38" aria-hidden="true" tabindex="-1"></a>        <span class="fu">round</span>(<span class="dv">2</span>))</span>
+<span id="cb28-39"><a href="#cb28-39" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-40"><a href="#cb28-40" aria-hidden="true" tabindex="-1"></a>interactions_summary <span class="ot">&lt;-</span> <span class="fu">bind_rows</span>(middle_typical_interaction,</span>
+<span id="cb28-41"><a href="#cb28-41" aria-hidden="true" tabindex="-1"></a>    end_typical_interaction, middle_end_typical_interaction)</span>
+<span id="cb28-42"><a href="#cb28-42" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-43"><a href="#cb28-43" aria-hidden="true" tabindex="-1"></a>row_names_2 <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">row.names =</span> <span class="fu">c</span>(<span class="st">"middle_typical_interaction"</span>,</span>
+<span id="cb28-44"><a href="#cb28-44" aria-hidden="true" tabindex="-1"></a>    <span class="st">"end_typical_interaction"</span>, <span class="st">"middle_end_typical_interaction"</span>))</span>
+<span id="cb28-45"><a href="#cb28-45" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-46"><a href="#cb28-46" aria-hidden="true" tabindex="-1"></a>interactions_summary <span class="ot">&lt;-</span> <span class="fu">cbind</span>(<span class="at">difference =</span> <span class="fu">rownames</span>(row_names_2),</span>
+<span id="cb28-47"><a href="#cb28-47" aria-hidden="true" tabindex="-1"></a>    interactions_summary)</span>
+<span id="cb28-48"><a href="#cb28-48" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-49"><a href="#cb28-49" aria-hidden="true" tabindex="-1"></a>interactions_summary <span class="sc">|&gt;</span></span>
+<span id="cb28-50"><a href="#cb28-50" aria-hidden="true" tabindex="-1"></a>    knitr<span class="sc">::</span><span class="fu">kable</span>(<span class="at">digits =</span> <span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="tbl-interaction-coefficients" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-interaction-coefficients-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;7: The analysis of the interaction coefficients to show how the log Duration changes from position to position depending on the zebra finch group.
+</figcaption>
+<div aria-describedby="tbl-interaction-coefficients-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="cell caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 43%">
+<col style="width: 8%">
+<col style="width: 6%">
+<col style="width: 9%">
+<col style="width: 11%">
+<col style="width: 9%">
+<col style="width: 11%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">difference</th>
+<th style="text-align: right;">mean</th>
+<th style="text-align: right;">sd</th>
+<th style="text-align: right;">low_95</th>
+<th style="text-align: right;">high_95</th>
+<th style="text-align: right;">low_60</th>
+<th style="text-align: right;">high_60</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">middle_typical_interaction</td>
+<td style="text-align: right;">0.10</td>
+<td style="text-align: right;">0.06</td>
+<td style="text-align: right;">-0.02</td>
+<td style="text-align: right;">0.22</td>
+<td style="text-align: right;">0.05</td>
+<td style="text-align: right;">0.15</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">end_typical_interaction</td>
+<td style="text-align: right;">0.05</td>
+<td style="text-align: right;">0.07</td>
+<td style="text-align: right;">-0.09</td>
+<td style="text-align: right;">0.19</td>
+<td style="text-align: right;">-0.01</td>
+<td style="text-align: right;">0.11</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">middle_end_typical_interaction</td>
+<td style="text-align: right;">-0.05</td>
+<td style="text-align: right;">0.06</td>
+<td style="text-align: right;">-0.16</td>
+<td style="text-align: right;">0.07</td>
+<td style="text-align: right;">-0.10</td>
+<td style="text-align: right;">0.00</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p><a href="#tbl-interaction-coefficients" class="quarto-xref">Table&nbsp;7</a> shows the interactions, the first being the interaction between the experimental and typical groups and the difference between the beginning and middle syllable. The second is the interaction between the two groups and the difference between the beginning and end syllable. The third is the interaction between the groups and the difference between the middle and end syllable.</p>
+<p>At 95% confidence, the duration in the motifs of birds tutored on species-typical song of middle syllables decreases relative to initial syllables by 0.10 log ms less than that of experimentally tutored birds, increases relative to the same by 0.05 log ms more for final syllables, and therefore increases by 0.05 log ms less from middle to final syllables.</p>
+</section>
+<section id="limitations" class="level2" data-number="5">
+<h2 data-number="5" class="anchored" data-anchor-id="limitations"><span class="header-section-number">5</span> Limitations</h2>
+<p>There are some limitations to the study and the execution of our reanalysis.</p>
+<p>First, since the bird groups differed not only in input structure but also in the set of syllables they were trained on, each of which is favoured within some motif positions more than others, no between-group effects can be unambiguously attributed to learning biases: we cannot comment on the role of cultural learning, as is a major purpose of the original study.</p>
+<p>Second, we worked with a processed data set containing only median data extracted from all songs for each finch, consisting of fewer than 500 total data points, including only 106 each for motif-initial and motif-final syllables. The analysis, therefore, may be a simplification of the variation in zebra finch song and can only be claimed to make statements about (variability within) the finches’ idealised motifs, but whether the median values do in fact represent this is unclear.</p>
+<p>Additionally, since birds’ motifs have varying numbers of middle syllables which are each treated as independent data points, birds’ data have varying levels of influence on the modelling. The non-independence of these observations is evidenced by James and Sakata’s discussion of transition probabilities between syllable values. James and Sakata account for this using a mixed effects model with BirdID as a random variable, but this is beyond the scope of the present study.</p>
+<p>Finally, the three-way classification of syllable position possibly erases a wealth of information relating to position. Position might have better been represented with two interacting continuous variables, namely distance from beginning and distance from end; this preserves the original study’s dual focus on the beginning and ends of motifs.</p>
+</section>
+<section id="discussion" class="level2" data-number="6">
+<h2 data-number="6" class="anchored" data-anchor-id="discussion"><span class="header-section-number">6</span> Discussion</h2>
+<p>Our hypotheses, restated:</p>
+<ul>
+<li>H1: Zebra finches tutored with randomised sequences of syllables will show patterns in their motifs, with duration per syllable varying depending on whether it occurs at the beginning, middle or end of the motif.</li>
+<li>H2: Zebra finches tutored on species-typical song will show similar biases for certain syllable durations at the beginning, middle and end of their motifs.</li>
+</ul>
+<p>Regarding H1, our findings concur with those of <span class="citation" data-cites="james-sakata2017">James and Sakata (<a href="#ref-james-sakata2017" role="doc-biblioref">2017</a>)</span> in that the results provide support for systematic restructuring of the randomised song on which experimentally tutored finches were reared, with marked differences between average syllable duration depending on its position within the motif. Motif-final syllables were generally the longest, followed by motif-initial, with middle syllables the shortest.</p>
+<p>As for H2, experimentally tutored birds showed broadly similar patterns in their song to those of birds tutored on species-typical song. A key discrepancy was noted, however. Though the syllables of experimentally tutored finches were consistently longer, this difference was notably lesser for middle syllables, and cannot be said to constitute a regular pattern.</p>
+</section>
+<section id="references" class="level2 unnumbered" data-number="7">
+
+
+</section>
+
+<div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" role="doc-bibliography" id="quarto-bibliography"><h2 class="anchored quarto-appendix-heading">7 References</h2><div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-bürkner2017" class="csl-entry" role="listitem">
+Bürkner, Paul Christian. 2017. <span>“Brms: An r Package for Bayesian Multilevel Models Using Stan.”</span> <em>Journal of Statistical Software</em> 80 (1): 1–28. <a href="https://doi.org/10.18637/jss.v080.i01">https://doi.org/10.18637/jss.v080.i01</a>.
+</div>
+<div id="ref-james-sakata2017" class="csl-entry" role="listitem">
+James, Logan S., and Jon T. Sakata. 2017. <span>“Learning Biases Underlie <span>“</span>Universals<span>”</span> in Avian Vocal Sequencing.”</span> <em>Current Biology</em> 27 (23): 3676–3682.e4. <a href="https://doi.org/10.1016/j.cub.2017.10.019">https://doi.org/10.1016/j.cub.2017.10.019</a>.
+</div>
+<div id="ref-rcoreteam2026" class="csl-entry" role="listitem">
+R Core Team. 2026. <em>R: A Language and Environment for Statistical Computing</em>. R Foundation for Statistical Computing. <a href="https://doi.org/10.32614/R.manuals">https://doi.org/10.32614/R.manuals</a>.
+</div>
+</div></section></div></main>
+<!-- /main column -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
